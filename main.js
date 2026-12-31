@@ -39,11 +39,7 @@ async function desinstalar(win) {
   const exe = ['Uninstall Stickerador.exe', 'Desinstalar.exe']
     .map(n => path.join(dir, n)).find(p => fs.existsSync(p));
   if (!exe) return dialog.showMessageBox(win, { message: 'No se encontro el desinstalador.' });
-  const { response } = await dialog.showMessageBox(win, {
-    type: 'warning', buttons: ['Cancelar', 'Desinstalar'], defaultId: 0, cancelId: 0,
-    message: 'Se va a borrar la app con sus stickers, plantillas e historial. No se puede deshacer.'
-  });
-  if (response !== 1) return;
-  require('child_process').spawn(exe, [], { detached: true, stdio: 'ignore' }).unref();
+  if (!(await require('./confirmar')(win))) return;
+  require('child_process').spawn(exe, ['/S'], { detached: true, stdio: 'ignore' }).unref();
   app.quit();
 }
