@@ -11,7 +11,7 @@ Editor para agregar stickers, difuminar datos y recortar imágenes para apps de 
 1. Descargá el archivo y abrilo.
 2. Si aparece "Windows protegió su PC", tocá **Más información** y **Ejecutar de todas formas**.
 3. Listo. Las actualizaciones te avisan solas.
-
+4. Para cargar los stickers de whatsapp web descargue la carpeta y seleccione subir stickers.
 Para desinstalar, usá el botón **Desinstalar Stickerador** dentro de la app.
 ALAN PUTO
 
