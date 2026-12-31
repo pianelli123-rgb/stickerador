@@ -1,3 +1,14 @@
+const electron = require('electron');
+if (!electron.app.requestSingleInstanceLock()) {
+  electron.app.exit(0);
+}
+electron.app.on('second-instance', () => {
+  const w = electron.BrowserWindow.getAllWindows()[0];
+  if (!w) return;
+  if (w.isMinimized()) w.restore();
+  w.show();
+  w.focus();
+});
 const { app, BrowserWindow } = require('electron');
 const path = require('path');
 const { shell } = require('electron');
