@@ -83,6 +83,15 @@ async function pegar(){
     say('No hay ninguna imagen copiada.');
   }catch(e){say('No se pudo pegar. Probá con Ctrl+V.')}
 }
+window.abrirMenuPaleta=(e,item)=>{
+  cerrar();
+  menu=el('div',{id:'menu'});
+  const b=el('button',{type:'button',textContent:'Eliminar',onclick:()=>{cerrar();window.removePaletteItem?.(item)}});
+  menu.append(b);
+  document.body.append(menu); translate();
+  menu.style.left=Math.max(4,Math.min(e.clientX,innerWidth-menu.offsetWidth-4))+'px';
+  menu.style.top=Math.max(4,Math.min(e.clientY,innerHeight-menu.offsetHeight-4))+'px';
+};
 const stage=document.querySelector('main>#stage');
 stage.addEventListener('contextmenu',e=>{
   e.preventDefault(); cerrar();

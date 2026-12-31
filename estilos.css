@@ -161,3 +161,12 @@ main>#stage{display:flex;flex-direction:column;align-self:stretch;min-height:0}
 #pal button{font-size:34px;padding:8px 10px}
 #pal img,#pal canvas{width:40px!important;height:40px}
 }
+
+#ayuda>div{display:flex;flex-direction:column;width:min(460px,100%);max-height:85vh;overflow:hidden;line-height:1.4}
+#ayuda dl{flex:1;min-height:0;overflow:auto;text-align:left;margin:12px 0;padding-right:6px;font-size:.9rem;scrollbar-width:thin;scrollbar-color:var(--acc) transparent}
+#ayuda dt{font-weight:700;color:var(--acc)}
+#ayuda dd{margin:0 0 8px}
+#ayuda button,#acerca button,#confirmar button{flex-shrink:0}
+#ayuda dl::-webkit-scrollbar,#confirmar p::-webkit-scrollbar,#menu::-webkit-scrollbar{width:7px}
+#ayuda dl::-webkit-scrollbar-thumb,#confirmar p::-webkit-scrollbar-thumb,#menu::-webkit-scrollbar-thumb{background:var(--acc);border-radius:999px}
+#ayuda dl::-webkit-scrollbar-track,#confirmar p::-webkit-scrollbar-track,#menu::-webkit-scrollbar-track{background:transparent}

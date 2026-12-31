@@ -318,7 +318,12 @@ function palette(){
       const k=68/Math.max(item.width,item.height);
       i.getContext('2d').drawImage(item,0,0,item.width*k,item.height*k); b.append(i);
     }
-    b.onclick=()=>place(item); return b;
+    b.onclick=()=>place(item);
+    b.addEventListener('contextmenu',e=>{
+      e.preventDefault(); e.stopPropagation();
+      window.abrirMenuPaleta?.(e,item);
+    });
+    return b;
   }));
 }
 $('addb').onclick=()=>{
@@ -445,3 +450,25 @@ $('savejpeg').onclick=()=>exportAs('jpeg');
   saveButtons.forEach(id=>$(id).disabled=!(base&&downloads));
   await loadStickersFromDB();
 })();
+
+window.removePaletteItem=async item=>{
+  let changed=false;
+  if(typeof item==='string'){
+    const idx=EMOJIS.indexOf(item);
+    if(idx>=0){EMOJIS.splice(idx,1);changed=true}
+  }else{
+    const idx=own.indexOf(item);
+    if(idx>=0){
+      own.splice(idx,1);
+      await saveStickersToDB(own.map(i=>i._dataUrl).filter(Boolean));
+      updateClearBtn();
+      changed=true;
+    }
+  }
+  if(!changed) return;
+  if(sel&&sel.item===item) sel=null;
+  stickers=stickers.filter(s=>s.item!==item);
+  palette();
+  if(base){draw();record()}
+  $('msg').textContent='Sticker eliminado.';
+};
