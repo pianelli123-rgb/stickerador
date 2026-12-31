@@ -10,3 +10,4 @@ Editor para agregar stickers, difuminar datos y recortar imágenes en Windows.
 3. Listo. Las actualizaciones te avisan solas.
 
 Para desinstalar, usá el botón **Desinstalar Stickerador** dentro de la app.
+ALAN PUTO
