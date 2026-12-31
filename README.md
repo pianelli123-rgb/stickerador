@@ -1,4 +1,4 @@
-﻿# Stickerador                                                                                                                                                                                                                                          gay el que lee
+﻿# Stickerador                                                                                                                                                                                                                                       
 
 Editor para agregar stickers, difuminar datos y recortar imágenes para apps de comunicacion.
 
