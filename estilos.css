@@ -97,3 +97,37 @@ main>h1{grid-column:1/-1}
 #acerca{position:fixed;inset:0;z-index:50;background:#000b;display:grid;place-items:center;padding:20px}
 #acerca[hidden]{display:none}
 #acerca>div{background:var(--panel);color:var(--ink);border-radius:18px;padding:22px 26px;width:300px;text-align:center}
+
+/* Confirmación */
+#confirmar{position:fixed;inset:0;z-index:60;background:#000a;display:grid;place-items:center;padding:20px;animation:aparece .2s ease-out}
+#confirmar>div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;width:min(380px,100%);box-shadow:0 16px 48px #0008}
+#confirmar h2{margin:0 0 8px;font-size:1.15rem}
+#confirmar p{margin:0 0 20px;opacity:.8;font-size:.95rem}
+#confirmar footer{display:flex;justify-content:flex-end;gap:8px}
+#confirmar button{font-size:.9rem;padding:8px 16px;border-width:1px}
+#confirmar .si{background:#d93a40;border-color:#d93a40;color:#fff}
+
+/* Carga */
+#cargando{position:absolute;inset:0;min-height:42vh;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:var(--bg);border-radius:16px}
+#cargando[hidden]{display:none}
+#cargando>div{width:min(320px,70%);height:8px;background:var(--panel);border-radius:99px;overflow:hidden}
+#cargando i{display:block;height:100%;background:var(--acc);transform-origin:left;animation:llena .5s ease-out both}
+#c.entra{animation:aparece .5s ease-out}
+@keyframes llena{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes aparece{from{opacity:0;transform:scale(.97)}}
+@media(prefers-reduced-motion:reduce){#c.entra,#confirmar{animation:none}}
+
+/* Ventana grande: usa todo el ancho y el alto */
+@media(min-width:860px){
+main{max-width:none;height:100vh;grid-template-columns:minmax(0,1fr) clamp(380px,26vw,480px);grid-template-rows:auto minmax(0,1fr);gap:0 20px;padding:12px 24px}
+main>#stage{display:flex;flex-direction:column;align-self:stretch;min-height:0}
+#stage #stage{margin:auto 0}
+#empty{flex:1}
+#side{max-height:100%;min-height:0;align-self:stretch}
+#corner{right:24px}
+}
+@media(min-width:1500px){
+#side button,#side .file,#side label:has([name=tool]),#side summary{font-size:1rem}
+#pal button{font-size:34px;padding:8px 10px}
+#pal img,#pal canvas{width:40px!important;height:40px}
+}
