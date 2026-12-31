@@ -47,7 +47,7 @@ async function desinstalar(win) {
   const dir = path.dirname(app.getPath('exe'));
   const exe = ['Uninstall Stickerador.exe', 'Desinstalar.exe']
     .map(n => path.join(dir, n)).find(p => fs.existsSync(p));
-  if (!exe) return dialog.showMessageBox(win, { message: 'No se encontro el desinstalador.' });
+  if (!exe) return win.webContents.executeJavaScript(`cartel({ titulo: 'No se encontró el desinstalador', si: 'Entendido', no: null })`);
   if (!(await require('./confirmar')(win))) return;
   require('child_process').spawn(exe, ['/S'], { detached: true, stdio: 'ignore' }).unref();
   app.quit();

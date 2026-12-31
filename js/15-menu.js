@@ -5,13 +5,13 @@ const el=(t,o)=>Object.assign(document.createElement(t),o), say=t=>$('msg').text
 window.cartel=({titulo,texto='',si,no='Cancelar',peligro=false})=>new Promise(resolve=>{
   if($('confirmar')) return resolve(false);
   const d=el('div',{id:'confirmar'}), caja=el('div',{role:'alertdialog',ariaModal:'true'});
-  const bNo=el('button',{type:'button',textContent:no}), bSi=el('button',{type:'button',textContent:si,className:peligro?'si peligro':'si'});
+  const bNo=el('button',{type:'button',textContent:no||'',hidden:!no}), bSi=el('button',{type:'button',textContent:si,className:peligro?'si peligro':'si'});
   caja.append(el('h2',{textContent:titulo}),el('p',{textContent:texto}),bNo,bSi); d.append(caja);
   const fin=ok=>{removeEventListener('keydown',esc,true);d.remove();resolve(ok)};
   const esc=e=>{if(e.key==='Escape')fin(false)};
   d.onclick=e=>{if(e.target===d||e.target===bNo)fin(false);else if(e.target===bSi)fin(true)};
   addEventListener('keydown',esc,true);
-  document.body.append(d); bNo.focus();
+  document.body.append(d); (no?bNo:bSi).focus();
 });
 
 function quitarImagen(){
@@ -155,12 +155,36 @@ const extras=[boton('pdf',aPdf),boton('webp',cv=>aBlob(cv,'image/webp'))];
 $('savejpeg').after(...extras);
 new MutationObserver(()=>extras.forEach(b=>b.disabled=!base)).observe(c,{attributes:true});
 
-// el historial se ve tambien dentro de Exportar
-const historial=$('hist').parentNode, exportar=$('save').closest('.panel');
-const pestana=[...$('cats').children].find(b=>/Historial|History/.test(b.textContent));
-[...$('cats').children].forEach(b=>b.addEventListener('click',()=>{
-  if(b===pestana) return;
-  historial.hidden=true;
-  if(!exportar.hidden){pestana.click();exportar.hidden=false;historial.hidden=false;[...$('cats').children].forEach(x=>x.ariaPressed=String(x===b))}
-}));
+// el historial se ve solo en su pestaña
+const historial=$('hist').parentNode;
+[...$('cats').children].forEach(b=>{if(!/Historial|History/.test(b.textContent)) b.addEventListener('click',()=>historial.hidden=true)});
+}
+
+// ayuda completa: se abre sola la primera vez
+{
+const PASOS=[
+  ['Cargar','Botón «Cargar imagen o PDF», arrastrando el archivo o pegando con Ctrl+V.','Load','“Load image or PDF” button, drag the file or paste with Ctrl+V.'],
+  ['Stickers','Subí los tuyos o sumá un emoji. Se mueven, agrandan, giran, duplican y espejan.','Stickers','Upload yours or add an emoji. Move, resize, rotate, duplicate and mirror them.'],
+  ['Al azar','Reparte stickers por toda la imagen.','Random','Scatters stickers over the image.'],
+  ['Tapar datos','Difuminar con pincel o recuadro. El recuadro se puede mover y ajustar.','Hide data','Blur with a brush or a box. The box can be moved and resized.'],
+  ['Lápiz y texto','Dibujá o escribí encima.','Pencil and text','Draw or write on top.'],
+  ['Imagen','Zoom, centrar, recortar, rotar y volver al original.','Image','Zoom, center, crop, rotate and restore.'],
+  ['Plantillas','Guardá un diseño, aplicalo a otros o procesá varios a la vez.','Templates','Save a layout, apply it to others or batch process.'],
+  ['Exportar','PNG, JPG, JPEG, PDF, WEBP o Copiar.','Export','PNG, JPG, JPEG, PDF, WEBP or Copy.'],
+  ['Historial','Tus últimas imágenes exportadas.','History','Your latest exported images.'],
+  ['Click derecho','Copiar, pegar, cortar, emoji al azar, quitar imagen y elegir plantilla.','Right click','Copy, paste, cut, random emoji, remove image and choose template.'],
+  ['Teclado','Supr o Borrar quita lo seleccionado. Ctrl+Z deshace, Ctrl+Y rehace y Ctrl+C copia.','Keyboard','Delete or Backspace removes the selection. Ctrl+Z undo, Ctrl+Y redo, Ctrl+C copy.'],
+  ['Ajustes ⚙️','Idioma, colores, ayuda, actualizaciones y desinstalar.','Settings ⚙️','Language, colors, help, updates and uninstall.'],
+];
+const caja=$('ayuda').firstElementChild, ok=caja.querySelector('button');
+const lista=document.createElement('dl');
+for(const [t,d,te,de] of PASOS){
+  lista.append(Object.assign(document.createElement('dt'),{textContent:t}),Object.assign(document.createElement('dd'),{textContent:d}));
+  EN[t]=te; EN[d]=de;
+}
+caja.querySelectorAll('p').forEach(p=>p.remove()); ok.before(lista);
+let visto=false; try{visto=localStorage.getItem('st:ayuda2')==='1'}catch(e){}
+$('ayuda').hidden=visto;
+ok.addEventListener('click',()=>{try{localStorage.setItem('st:ayuda2','1')}catch(e){}});
+translate();
 }

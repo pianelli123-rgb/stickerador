@@ -135,6 +135,11 @@ main>h1{grid-column:1/-1}
 #confirmar .si.peligro{background:#d93a40;border-color:#d93a40;color:#fff}
 #confirmar p{white-space:pre-line;max-height:30vh;overflow:auto}
 
+#ayuda>div{width:min(460px,100%);max-height:100%;overflow:auto;line-height:1.4}
+#ayuda dl{text-align:left;margin:12px 0;font-size:.9rem}
+#ayuda dt{font-weight:700;color:var(--acc)}
+#ayuda dd{margin:0 0 8px}
+
 /* Menu de click derecho */
 #menu{position:fixed;z-index:40;min-width:210px;max-height:80vh;overflow:auto;padding:6px;background:var(--panel);border:1px solid var(--acc);border-radius:12px;box-shadow:0 10px 30px #0008;animation:aparece .12s ease-out}
 #menu button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 12px;font-size:.9rem}
