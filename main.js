@@ -16,6 +16,7 @@ const { dialog } = require('electron');
 const { autoUpdater } = require('electron-updater');
 app.whenReady().then(() => {
   autoUpdater.on('update-downloaded', (info) => require('./actualizar')(info.version));
+  autoUpdater.autoInstallOnAppQuit = false; // solo actualiza si tocan "Actualizar ahora"
   autoUpdater.checkForUpdates().catch(() => {});
   const win = new BrowserWindow({ width: 1200, height: 850, autoHideMenuBar: true, icon: __dirname + '/build/icon.png', backgroundColor: '#0b141a' });
   let abrir;
