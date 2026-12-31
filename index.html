@@ -920,5 +920,25 @@ b.onclick = () => window.open('https://desinstalar.local');
 document.getElementById('side').append(b);
 }
 </script>
+<style>
+#corner{display:block}
+#corner>#gear{font-size:18px;line-height:1;cursor:pointer}
+#ajustes{position:absolute;right:0;top:38px;z-index:20;display:flex;flex-direction:column;gap:8px;min-width:210px;padding:10px;border-radius:12px;background:var(--panel);border:1px solid var(--line);box-shadow:0 8px 24px #0007}
+#ajustes[hidden]{display:none}
+#ajustes>*{font:14px system-ui,sans-serif;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+</style>
+<script>
+{
+const corner = document.getElementById('corner'), box = document.createElement('div'), gear = document.createElement('button');
+box.id = 'ajustes'; box.hidden = true;
+box.append(...corner.children);
+const del = [...document.querySelectorAll('button')].find(b => b.textContent === 'Desinstalar Stickerador');
+if (del) { del.style.cssText = ''; box.append(del); }
+gear.id = 'gear'; gear.type = 'button'; gear.textContent = '⚙️'; gear.ariaLabel = 'Ajustes';
+gear.onclick = () => box.hidden = !box.hidden;
+corner.append(gear, box);
+addEventListener('pointerdown', e => { if (!corner.contains(e.target)) box.hidden = true; });
+}
+</script>
 </body>
 </html>

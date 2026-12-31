@@ -7,11 +7,12 @@
  "main": "main.js",
  "scripts": {
   "start": "electron .",
-  "build": "electron-builder --win nsis"
+  "build": "electron-builder --win nsis",
+  "publicar": "node publicar.js"
  },
  "devDependencies": {
-  "electron": "33.2.0",
-  "electron-builder": "25.1.8",
+  "electron": "45.7.0",
+  "electron-builder": "26.18.1",
   "resedit": "1.7.2"
  },
  "build": {
@@ -48,6 +49,6 @@
   ]
  },
  "dependencies": {
-  "electron-updater": "6.3.9"
+  "electron-updater": "6.8.12"
  }
 }
