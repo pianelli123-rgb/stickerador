@@ -24,7 +24,9 @@
    "pdf.worker.min.js",
    "build/icon.png",
    "actualizar.js",
-   "confirmar.js"
+   "confirmar.js",
+   "estilos.css",
+   "js/**"
   ],
   "win": {
    "target": "nsis",

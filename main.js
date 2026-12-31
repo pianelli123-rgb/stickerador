@@ -15,7 +15,7 @@ const { shell } = require('electron');
 const { dialog } = require('electron');
 const { autoUpdater } = require('electron-updater');
 app.whenReady().then(() => {
-  autoUpdater.on('update-downloaded', (info) => require('./actualizar')(info.version));
+  autoUpdater.on('update-downloaded', (info) => require('./actualizar')(info.version, info.releaseNotes));
   autoUpdater.autoInstallOnAppQuit = false; // solo actualiza si tocan "Actualizar ahora"
   autoUpdater.checkForUpdates().catch(() => {});
   const win = new BrowserWindow({ width: 1200, height: 850, autoHideMenuBar: true, icon: __dirname + '/build/icon.png', backgroundColor: '#0b141a' });
@@ -35,9 +35,10 @@ app.whenReady().then(() => {
   win.webContents.setWindowOpenHandler(({ url }) => {
     if (url.startsWith('https://web.whatsapp.com/')) shell.openExternal(url);
     if (url.startsWith('https://desinstalar.local')) desinstalar(win);
+    if (url.startsWith('https://buscar.local')) buscar(win);
     return { action: 'deny' };
   });
-  win.loadFile('index.html');
+  win.loadFile('index.html', { query: { v: app.getVersion() } });
 });
 app.on('window-all-closed', () => app.quit());
 
@@ -51,4 +52,16 @@ async function desinstalar(win) {
   if (!(await require('./confirmar')(win))) return;
   require('child_process').spawn(exe, ['/S'], { detached: true, stdio: 'ignore' }).unref();
   app.quit();
+}
+
+async function buscar(win) {
+  const decir = t => win.webContents.executeJavaScript(
+    `document.getElementById('estado').textContent=${JSON.stringify(t)}`).catch(() => {});
+  try {
+    const r = await autoUpdater.checkForUpdates();
+    decir(r && r.isUpdateAvailable
+      ? 'Hay una versión nueva. Se está descargando…' : 'Ya tenés la última versión.');
+  } catch (e) {
+    decir('No se pudo buscar. Revisá tu conexión.');
+  }
 }

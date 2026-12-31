@@ -1,7 +1,11 @@
-﻿const { BrowserWindow } = require('electron');
+const { BrowserWindow } = require('electron');
 const { autoUpdater } = require('electron-updater');
 
-module.exports = async (version) => {
+module.exports = async (version, notas) => {
+  // las novedades llegan como HTML desde GitHub: se pasan a texto plano
+  const texto = String(typeof notas === 'string' ? notas : '')
+    .replace(/<\/(li|p|h\d)>|<br\s*\/?>/gi, '\n').replace(/<[^>]*>/g, '').trim().slice(0, 600)
+    .replace(/</g, '&lt;');
   const main = BrowserWindow.getAllWindows()[0];
   let t = {};
   try {
@@ -12,7 +16,7 @@ module.exports = async (version) => {
     })()`);
   } catch (e) {}
   const bg = t.bg || '#0b141a', ink = t.ink || '#e9edef', acc = t.acc || '#00a884';
-  const w = new BrowserWindow({ width: 380, height: 260, frame: false, resizable: false,
+  const w = new BrowserWindow({ width: 380, height: texto ? 380 : 260, frame: false, resizable: false,
     parent: main, modal: true, backgroundColor: bg });
   const html = `<meta charset="utf-8"><style>
     body{margin:0;height:100vh;box-sizing:border-box;padding:24px;background:${bg};color:${ink};
@@ -22,6 +26,7 @@ module.exports = async (version) => {
     </style>
     <h2>Nueva versi&oacute;n ${version}</h2>
     <div>Ya est&aacute; descargada. Tarda unos segundos.</div>
+    <div style="white-space:pre-line;max-height:110px;overflow:auto;margin-top:10px;font-size:13px">${texto}</div>
     <a class="si" href="https://si.local">Actualizar ahora</a>
     <a href="https://no.local">Despu&eacute;s</a>`;
   w.webContents.on('will-navigate', (e, url) => {
