@@ -50,3 +50,9 @@ const t=$('#edTextBar');if(t){$('#side').append(t);t.innerHTML.includes('Tama?o'
 setInterval(()=>{const c=$('#stage canvas'),tool=$('input[name=tool]:checked');
   st.textContent=(c&&c.width?`${c.width} × ${c.height} px`:'Sin imagen')+(tool?`   |   Herramienta: ${tool.closest('label').textContent.trim()}`:'')+`   |   Zoom: ${$('#zoom')?.value||100}%`},400);
 })();
+{ // zona de carga a todo el espacio y una sola fila de menú
+  const s=document.createElement('style');
+  s.textContent='main>#stage{position:relative;box-sizing:border-box;overflow:hidden!important}main>#stage #empty{position:absolute!important;inset:24px!important;width:auto!important;height:auto!important;max-width:none!important;max-height:none!important;min-height:0!important;margin:0!important;box-sizing:border-box;font-size:18px!important}';
+  if(navigator.userAgent.includes('Electron')) s.textContent+='main{grid-template-rows:0 minmax(0,1fr) 24px!important}#menubar{display:none!important}#gear{visibility:hidden}';
+  document.head.append(s);
+}
