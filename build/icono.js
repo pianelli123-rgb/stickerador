@@ -1,4 +1,4 @@
-// Pone el ícono en el exe (funciona sin wine)
+
 const fs = require('fs'), path = require('path');
 exports.default = async ({ appOutDir }) => {
   fs.writeFileSync(path.join(appOutDir, 'resources', 'app-update.yml'),
