@@ -253,7 +253,7 @@ $('f').onchange=async e=>{
   try{
     boxes=[];
     base=file.type==='application/pdf'?await loadPdf(file):await loadImg(file);
-    c.width=base.width; c.height=base.height; makeSoft(); view.x=view.y=0; view.z=1; $('zoom').value=100; $('random').disabled=false;
+    c.width=base.width; c.height=base.height; makeSoft(); view.x=view.y=0; view.z=1; $('zoom').value=100; cam.x=cam.y=0; show(); $('random').disabled=false;
     $('mix').disabled=false; saveButtons.forEach(id=>$(id).disabled=!downloads);
     hist=[]; at=-1; autoLayout(); record();
     if(own.length || EMOJIS.length){
@@ -291,6 +291,8 @@ $('own').onchange=async e=>{
 };
 $('clearOwn').onclick=clearStickersDB;
 
+const cam={x:0,y:0};
+const show=()=>{c.style.transform=`translate(${cam.x}px,${cam.y}px) scale(${$('zoom').value/100})`};
 const pos=e=>{const r=c.getBoundingClientRect();return{x:(e.clientX-r.left)*c.width/r.width,y:(e.clientY-r.top)*c.height/r.height}};
 function place(item){
   if(!base){$('msg').textContent='Primero cargá la imagen o PDF.';return}
@@ -366,15 +368,15 @@ $('alpha').oninput=()=>edit(s=>s.a=$('alpha').value/100);
 $('flip').onclick=()=>edit(s=>s.flip=!s.flip);
 $('dup').onclick=()=>edit(s=>{sel={...s,x:s.x+s.w*.25,y:s.y+s.h*.25};stickers.push(sel)});
 $('clearAll').onclick=()=>{stickers=[];sel=null;draw()};
-$('zoom').oninput=()=>{const z=$('zoom').value/100,k=z/view.z;view.x=c.width/2-(c.width/2-view.x)*k;view.y=c.height/2-(c.height/2-view.y)*k;view.z=z;draw()};
-const center=()=>{view.x=view.y=0;view.z=1;$('zoom').value=100;draw()};
+$('zoom').oninput=show;
+const center=()=>{cam.x=cam.y=0;$('zoom').value=100;show()};
 $('center').onclick=center;
 c.onpointerdown=e=>{
   if(!base) return;
   c.setPointerCapture(e.pointerId);
   const p=pos(e); fingers.set(e.pointerId,p);
   const q={x:(p.x-view.x)/view.z,y:(p.y-view.y)/view.z};
-  if(tool()==='pan'){pan={x:p.x-view.x,y:p.y-view.y};return}
+  if(tool()==='pan'){pan={x:e.clientX-cam.x,y:e.clientY-cam.y};return}
   if(tool()==='move'){
     if(fingers.size===2&&sel){pinch={d:spread(),w:sel.w};grab=null;scaling=false;return}
     if(sel&&Math.hypot(p.x-sel.x-sel.w,p.y-sel.y-sel.h)<=handle()*1.5){scaling=true;return}
@@ -388,7 +390,7 @@ c.onpointerdown=e=>{
 c.onpointermove=e=>{
   const p=pos(e);
   if(fingers.has(e.pointerId)) fingers.set(e.pointerId,p);
-  if(pan){view.x=p.x-pan.x;view.y=p.y-pan.y;draw()}
+  if(pan){cam.x=e.clientX-pan.x;cam.y=e.clientY-pan.y;show()}
   else if(pinch&&fingers.size===2) resize(pinch.w*spread()/pinch.d);
   else if(scaling) resize(2*Math.max(p.x-sel.x-sel.w/2,p.y-sel.y-sel.h/2));
   else if(grab){sel.x=p.x-grab.x;sel.y=p.y-grab.y;draw()}

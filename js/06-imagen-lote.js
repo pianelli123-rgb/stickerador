@@ -13,7 +13,7 @@ function flat(){
 }
 function setBase(cv){
   base=cv; c.width=cv.width; c.height=cv.height; makeSoft(); boxes=[];
-  view.x=view.y=0; view.z=1; $('zoom').value=100; hist=[]; at=-1; draw(); record();
+  view.x=view.y=0; view.z=1; $('zoom').value=100; cam.x=cam.y=0; show(); hist=[]; at=-1; draw(); record();
 }
 function rotate(){
   if(!base) return say('Primero cargá un comprobante.');
