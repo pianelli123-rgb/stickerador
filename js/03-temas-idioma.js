@@ -18,8 +18,8 @@ function translate(){
     if(out){n._es=n.data;n.data=n.data.replace(t,()=>out)}
   }
   
-  const code=lang==='en'?'ES':'EN'; if(langBtn.textContent!==code) langBtn.textContent=code; document.documentElement.lang=lang;
+  langBtn.value=lang; document.documentElement.lang=lang;
 }
-langBtn.onclick=()=>{lang=lang==='en'?'es':'en';store('st:lang',lang);translate()};
+langBtn.onchange=()=>{lang=langBtn.value;store('st:lang',lang);translate()};
 new MutationObserver(translate).observe(document.querySelector('main'),{childList:true,subtree:true});
 translate();

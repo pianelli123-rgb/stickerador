@@ -18,7 +18,7 @@ translate=function(){
       if(v!==out) e.setAttribute(a,out);
     }
   });
-  const code=lang==='en'?'ES':'EN'; if(langBtn.textContent!==code) langBtn.textContent=code;
+  langBtn.value=lang;
   document.documentElement.lang=lang;
 };
 new MutationObserver(translate).observe(document.body,{childList:true,subtree:true});

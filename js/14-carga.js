@@ -3,7 +3,7 @@
 const stage=document.querySelector('main>#stage');
 const capa=Object.assign(document.createElement('div'),{id:'cargando',hidden:true});
 capa.setAttribute('role','status');
-capa.innerHTML='<span>Cargando…</span><div><i></i></div>';
+capa.innerHTML='<section><p aria-hidden="true"><b>🎉</b><img src="build/icon.png" alt=""><b>✨</b></p><span>Cargando…</span><div><i></i></div></section>';
 stage.append(capa);
 EN['Cargando…']='Loading…'; translate();
 const cargar=$('f').onchange;
