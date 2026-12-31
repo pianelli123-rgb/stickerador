@@ -1,14 +1,17 @@
 ﻿# Stickerador                                                                                                                                                                                                                                       
+ <img width="256" height="256" alt="image" src="https://github.com/user-attachments/assets/39156d32-3c6f-48d0-9b86-c694eb44359d" /> 
 
-Editor para agregar stickers, difuminar datos y recortar imágenes para apps de comunicacion.
 
-## [⬇️ Descargar para Windows](https://github.com/pianelli123-rgb/stickerador/releases/latest/download/Stickerador-Instalador.exe)<img width="256" height="256" alt="image" src="https://github.com/user-attachments/assets/39156d32-3c6f-48d0-9b86-c694eb44359d" />
+Editor para agregar stickers, difuminar datos y recortar imágenes para apps de comunicacion.                                                                                                                                                           
 
-### Cómo instalar
+
+## [😁 Descarga aqui la app](https://github.com/pianelli123-rgb/stickerador/releases/latest/download/Stickerador-Instalador.exe)                                                                                                                     
+## [👌 EMOJIS](https://github.com/pianelli123-rgb/stickerador/tree/7ca2fdc74659e20afaa1c0c0a587ec29079c9904/emojis)
+# Cómo instalar
 1. Descargá el archivo y abrilo.
 2. Si aparece "Windows protegió su PC", tocá **Más información** y **Ejecutar de todas formas**.
 3. Listo. Las actualizaciones te avisan solas.
-
+4. Para cargar los stickers de whatsapp web descargue la carpeta y seleccione subir stickers.
 Para desinstalar, usá el botón **Desinstalar Stickerador** dentro de la app.
 ALAN PUTO
 
