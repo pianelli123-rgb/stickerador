@@ -1,6 +1,7 @@
 ﻿# Stickerador                                                                                                                                                                                                                                       
 
 Editor para agregar stickers, difuminar datos y recortar imágenes para apps de comunicacion.
+<img width="256" height="256" alt="image" src="https://github.com/user-attachments/assets/d07d36d7-ba81-4d3c-a8ad-ef455fe56a02" />
 
 ## [⬇️ Descargar para Windows](https://github.com/pianelli123-rgb/stickerador/releases/latest/download/Stickerador-Instalador.exe)
 ### Cómo instalar
