@@ -18,7 +18,7 @@ const dibujar=draw; draw=()=>{dibujar();ubicar()};
 addEventListener('resize',ubicar);
 const borrar=()=>{if(!bsel)return;boxes=boxes.filter(b=>b!==bsel);bsel=null;draw();record()};
 quitar.onclick=borrar;
-addEventListener('keydown',e=>{if((e.key==='Delete'||e.key==='Backspace')&&!marco.hidden&&!/INPUT|TEXTAREA/.test(e.target.tagName))borrar()});
+window.borrarRecuadro=()=>{if(marco.hidden) return false; borrar(); return true};
 const enBase=e=>{const p=pos(e);return{x:(p.x-view.x)/view.z,y:(p.y-view.y)/view.z}};
 const down=c.onpointerdown, move=c.onpointermove, up=c.onpointerup;
 c.onpointerdown=e=>{

@@ -18,7 +18,6 @@ addEventListener('keydown',e=>{
   if(e.target.matches('input:not([type=radio]):not([type=range]):not([type=checkbox]),select'))return;
   const k=e.key.toLowerCase();
   if((e.ctrlKey||e.metaKey)&&(k==='z'||k==='y')){e.preventDefault();$(k==='y'||e.shiftKey?'redo':'undo').click()}
-  else if(k==='delete'||k==='backspace'){e.preventDefault();$('del').click()}
 });
 EN['Tocá, arrastrá o pegá tu comprobante acá']='Tap, drop or paste your receipt here';
 translate();

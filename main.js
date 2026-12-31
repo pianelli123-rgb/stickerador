@@ -33,7 +33,6 @@ app.whenReady().then(() => {
       item.setSavePath(path.join(app.getPath('downloads'), 'Stickerador', item.getFilename()));
   });
   win.webContents.setWindowOpenHandler(({ url }) => {
-    if (url.startsWith('https://web.whatsapp.com/')) shell.openExternal(url);
     if (url.startsWith('https://desinstalar.local')) desinstalar(win);
     if (url.startsWith('https://buscar.local')) buscar(win);
     return { action: 'deny' };
