@@ -18,7 +18,15 @@ app.whenReady().then(() => {
   autoUpdater.on('update-downloaded', (info) => require('./actualizar')(info.version));
   autoUpdater.checkForUpdates().catch(() => {});
   const win = new BrowserWindow({ width: 1200, height: 850, autoHideMenuBar: true, icon: __dirname + '/build/icon.png', backgroundColor: '#0b141a' });
+  let abrir;
   win.webContents.session.on('will-download', (e, item) => {
+    // al terminar, mostrar el archivo en su carpeta (una sola vez si son varios)
+    item.once('done', (ev, estado) => {
+      if (estado !== 'completed') return;
+      const ruta = item.getSavePath();
+      clearTimeout(abrir);
+      abrir = setTimeout(() => shell.showItemInFolder(ruta), 800);
+    });
     // los del lote se guardan sin preguntar
     if (item.getFilename().startsWith('lote_'))
       item.setSavePath(path.join(app.getPath('downloads'), 'Stickerador', item.getFilename()));
