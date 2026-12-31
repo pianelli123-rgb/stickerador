@@ -33,6 +33,16 @@ for(const [name,items] of Object.entries(menus)){
 document.addEventListener('click',e=>bar.querySelectorAll('details').forEach(d=>{if(!d.contains(e.target))d.open=false}));
 $('#stage #stage, main>#stage').style.overflow='hidden';
 $('main>#stage').addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();const z=$('#zoom');z.value=+z.value*(e.deltaY<0?1.1:1/1.1);z.dispatchEvent(new Event('input'))},{passive:false});
+if(navigator.userAgent.includes('Electron')){ // el menú lo pone Windows: acá queda una barra de botones
+  bar.textContent='';bar.style.cssText='align-items:center;gap:4px';
+  for(const [t,sel] of [['Abrir','#f'],['Deshacer','#undo'],['Rehacer','#redo'],['Exportar','#save']]){const b=el('button','');b.type='button';b.textContent=t;b.style.cssText='background:none;border:1px solid transparent;color:inherit;font:inherit;padding:3px 10px';b.onclick=e=>{e.stopPropagation();$(sel).click()};b.onmouseenter=()=>b.style.borderColor='#8886';b.onmouseleave=()=>b.style.borderColor='transparent';bar.append(b)}
+}
+css.textContent+='body{user-select:none;cursor:default}input,textarea{user-select:text}img{-webkit-user-drag:none}';
+addEventListener('keydown',e=>{ // flechas: mover el sticker elegido
+  const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+  if(!d||!sel||e.target.matches('input,select,textarea'))return;
+  e.preventDefault();const n=e.shiftKey?10:1;sel.x+=d[0]*n;sel.y+=d[1]*n;draw();
+});
 const rail=el('div','rail');
 document.querySelectorAll('input[name=tool]').forEach(i=>rail.append(i.closest('label')));
 const st=el('div','status');main.append(bar,rail,st);

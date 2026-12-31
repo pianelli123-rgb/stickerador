@@ -18,7 +18,8 @@ app.whenReady().then(() => {
   autoUpdater.on('update-downloaded', (info) => require('./actualizar')(info.version, info.releaseNotes));
   autoUpdater.autoInstallOnAppQuit = false; // solo actualiza si tocan "Actualizar ahora"
   autoUpdater.checkForUpdates().catch(() => {});
-  const win = new BrowserWindow({ width: 1200, height: 850, autoHideMenuBar: true, icon: __dirname + '/build/icon.png', backgroundColor: '#0b141a' });
+  const win = new BrowserWindow({ width: 1200, height: 850, show: false, minWidth: 900, minHeight: 600, ...require('./escritorio').leer(), icon: __dirname + '/build/icon.png', backgroundColor: '#0b141a' });
+  require('./escritorio').armar(win);
   let abrir;
   win.webContents.session.on('will-download', (e, item) => {
     // al terminar, mostrar el archivo en su carpeta (una sola vez si son varios)
@@ -35,6 +36,7 @@ app.whenReady().then(() => {
   win.webContents.setWindowOpenHandler(({ url }) => {
     if (url.startsWith('https://desinstalar.local')) desinstalar(win);
     if (url.startsWith('https://buscar.local')) buscar(win);
+    if (url.startsWith('https://github.com/pianelli123-rgb/stickerador/releases/download/')) shell.openExternal(url);
     return { action: 'deny' };
   });
   win.loadFile('index.html', { query: { v: app.getVersion() } });

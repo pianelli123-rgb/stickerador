@@ -25,6 +25,7 @@
    "build/icon.png",
    "actualizar.js",
    "confirmar.js",
+   "escritorio.js",
    "estilos.css",
    "js/**"
   ],
