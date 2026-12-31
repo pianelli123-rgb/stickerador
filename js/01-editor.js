@@ -444,6 +444,169 @@ function exportAs(ext){
 $('save').onclick=()=>exportAs('png');
 $('savejpg').onclick=()=>exportAs('jpg');
 $('savejpeg').onclick=()=>exportAs('jpeg');
+
+// Detector / muestreador de estilo para editar fechas, horas o nombres sobre el lienzo
+{
+  const panel=document.createElement('div');
+  panel.id='edTextBar';
+  panel.style.cssText='display:none;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0;padding:8px;border-radius:10px;background:var(--panel);border:1px solid var(--line)';
+  panel.innerHTML=`
+    <button type="button" id="btnMuestrearTexto">Muestrear zona</button>
+    <input type="text" id="inpTextoReemplazo" placeholder="Nueva fecha, hora o nombre" style="flex:1;min-width:150px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)">
+    <label style="font-size:.8rem;display:flex;align-items:center;gap:4px">Tama?o
+      <input type="number" id="inpTamTexto" min="8" max="200" value="22" style="width:62px;padding:5px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink)">
+    </label>
+    <label style="font-size:.8rem;display:flex;align-items:center;gap:4px">Fuente
+      <select id="selFuenteTexto" style="padding:5px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink)">
+        <option value="sans">Sans</option>
+        <option value="mono">Mono</option>
+        <option value="serif">Serif</option>
+      </select>
+    </label>
+    <label style="font-size:.8rem;display:flex;align-items:center;gap:4px">Negrita
+      <input type="checkbox" id="chkBoldTexto" checked>
+    </label>
+    <input type="color" id="colFondoTexto" title="Color de fondo" value="#ffffff">
+    <input type="color" id="colInkTexto" title="Color del texto" value="#111b21">
+    <button type="button" class="main" id="btnAplicarTexto">Aplicar texto</button>
+  `;
+
+  const ancla=document.querySelector('#side')||document.querySelector('main');
+  if(ancla) ancla.prepend(panel);
+
+  let modoMuestreo=false, inicioMuestra=null, cajaMuestra=null;
+  const rgbHex=([r,g,b])=>'#'+[r,g,b].map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');
+
+  function muestrearRectangulo(rx,ry,rw,rh){
+    if(!base||rw<2||rh<2) return;
+    const x0=Math.max(0,Math.floor(rx));
+    const y0=Math.max(0,Math.floor(ry));
+    const w=Math.min(base.width-x0,Math.ceil(rw));
+    const h=Math.min(base.height-y0,Math.ceil(rh));
+    if(w<2||h<2) return;
+    const tmp=document.createElement('canvas');
+    tmp.width=w; tmp.height=h;
+    const g=tmp.getContext('2d');
+    g.drawImage(base,x0,y0,w,h,0,0,w,h);
+    const data=g.getImageData(0,0,w,h).data;
+
+    // Fondo aproximado desde el borde superior/izquierdo
+    let fr=0,fg=0,fb=0,fn=0;
+    for(let px=0;px<w;px++){
+      const i=(0*w+px)*4; fr+=data[i]; fg+=data[i+1]; fb+=data[i+2]; fn++;
+      const j=((h-1)*w+px)*4; fr+=data[j]; fg+=data[j+1]; fb+=data[j+2]; fn++;
+    }
+    const bgRgb=[fr/fn,fg/fn,fb/fn];
+    $('colFondoTexto').value=rgbHex(bgRgb);
+
+    // Tinta mas contrastada respecto al fondo
+    let bestDist=-1, inkRgb=[20,24,28];
+    for(let i=0;i<data.length;i+=4){
+      const r=data[i], gC=data[i+1], bC=data[i+2];
+      const dist=Math.hypot(r-bgRgb[0],gC-bgRgb[1],bC-bgRgb[2]);
+      if(dist>bestDist){bestDist=dist; inkRgb=[r,gC,bC];}
+    }
+    $('colInkTexto').value=rgbHex(inkRgb);
+
+    // Estimar tamano de fuente segun alto de la zona
+    const tamEstimado=Math.max(10,Math.min(180,Math.round(h*0.78)));
+    $('inpTamTexto').value=tamEstimado;
+
+    cajaMuestra={x:x0,y:y0,w,h,bg:$('colFondoTexto').value,ink:$('colInkTexto').value,size:tamEstimado};
+    $('msg').textContent='Zona muestreada ('+w+'x'+h+'px). Escribi el nuevo texto y toca Aplicar texto.';
+  }
+
+  $('btnMuestrearTexto').onclick=()=>{
+    if(!base){$('msg').textContent='Primero carga una imagen o PDF.';return}
+    modoMuestreo=!modoMuestreo;
+    $('btnMuestrearTexto').style.outline=modoMuestreo?'2px solid var(--acc)':'';
+    $('msg').textContent=modoMuestreo
+      ?'Arrastra sobre la fecha, hora o nombre que queres reemplazar.'
+      :'Muestreo desactivado.';
+  };
+
+  c.addEventListener('pointerdown',e=>{
+    if(!modoMuestreo||!base||e.button!==0) return;
+    e.stopImmediatePropagation();
+    const p=pos(e);
+    inicioMuestra={x:(p.x-view.x)/view.z,y:(p.y-view.y)/view.z};
+    cajaMuestra=null;
+  },true);
+
+  c.addEventListener('pointermove',e=>{
+    if(!modoMuestreo||!inicioMuestra) return;
+    const p=pos(e);
+    const cur={x:(p.x-view.x)/view.z,y:(p.y-view.y)/view.z};
+    const x0=Math.min(inicioMuestra.x,cur.x), y0=Math.min(inicioMuestra.y,cur.y);
+    const w=Math.abs(cur.x-inicioMuestra.x), h=Math.abs(cur.y-inicioMuestra.y);
+    draw();
+    x.save(); x.translate(view.x,view.y); x.scale(view.z,view.z);
+    x.strokeStyle='#00a884'; x.lineWidth=2/view.z; x.setLineDash([6/view.z,4/view.z]);
+    x.strokeRect(x0,y0,w,h); x.restore();
+  },true);
+
+  c.addEventListener('pointerup',e=>{
+    if(!modoMuestreo||!inicioMuestra) return;
+    e.stopImmediatePropagation();
+    const p=pos(e);
+    const cur={x:(p.x-view.x)/view.z,y:(p.y-view.y)/view.z};
+    const x0=Math.min(inicioMuestra.x,cur.x), y0=Math.min(inicioMuestra.y,cur.y);
+    const w=Math.abs(cur.x-inicioMuestra.x), h=Math.abs(cur.y-inicioMuestra.y);
+    inicioMuestra=null; modoMuestreo=false;
+    $('btnMuestrearTexto').style.outline='';
+    muestrearRectangulo(x0,y0,w,h);
+    draw();
+  },true);
+
+  $('btnAplicarTexto').onclick=()=>{
+    if(!base){$('msg').textContent='Primero carga una imagen o PDF.';return}
+    const texto=$('inpTextoReemplazo').value;
+    if(!texto.trim()){$('msg').textContent='Escribi el texto nuevo (por ejemplo fecha, hora o nombre).';return}
+    const tam=Math.max(8,Math.min(240,Number($('inpTamTexto').value)||22));
+    const peso=$('chkBoldTexto').checked?'700 ':'400 ';
+    const fSel=$('selFuenteTexto').value;
+    const familia=fSel==='mono'?'"Cascadia Mono",Consolas,monospace':fSel==='serif'?'Georgia,"Times New Roman",serif':'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
+    const fontStr=peso+tam+'px '+familia;
+
+    const patch=document.createElement('canvas');
+    const med=document.createElement('canvas').getContext('2d');
+    med.font=fontStr;
+    const metrics=med.measureText(texto);
+    const padX=Math.max(6,Math.round(tam*0.35));
+    const padY=Math.max(4,Math.round(tam*0.25));
+    const w=cajaMuestra?Math.max(cajaMuestra.w,Math.ceil(metrics.width+padX*2)):Math.ceil(metrics.width+padX*2);
+    const h=cajaMuestra?Math.max(cajaMuestra.h,Math.ceil(tam+padY*2)):Math.ceil(tam+padY*2);
+
+    patch.width=w; patch.height=h;
+    const pg=patch.getContext('2d');
+    pg.fillStyle=cajaMuestra?cajaMuestra.bg:$('colFondoTexto').value;
+    pg.fillRect(0,0,w,h);
+    pg.fillStyle=cajaMuestra?cajaMuestra.ink:$('colInkTexto').value;
+    pg.font=fontStr;
+    pg.textBaseline='middle';
+    pg.fillText(texto,padX,h/2);
+
+    const posX=cajaMuestra?cajaMuestra.x:(c.width-w)/2;
+    const posY=cajaMuestra?cajaMuestra.y:(c.height-h)/2;
+    const img=new Image();
+    img.onload=()=>{
+      own.push(img);
+      sel={x:posX,y:posY,w,h,item:img,r:0};
+      stickers.push(sel);
+      document.querySelector('[value=move]').checked=true;
+      cajaMuestra=null;
+      draw();
+      record();
+      $('msg').textContent='Texto aplicado. Podes moverlo o ajustarlo con el mouse.';
+    };
+    img.src=patch.toDataURL('image/png');
+  };
+
+  new MutationObserver(()=>{
+    panel.style.display=base?'flex':'none';
+  }).observe(c,{attributes:true});
+}
+
 (async()=>{
   downloads=window.claude?await window.claude.use('downloads'):null;
   if(!window.claude)downloads={save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;a.click()}};
