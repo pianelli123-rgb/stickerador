@@ -15,13 +15,7 @@ const { shell } = require('electron');
 const { dialog } = require('electron');
 const { autoUpdater } = require('electron-updater');
 app.whenReady().then(() => {
-  autoUpdater.on('update-downloaded', async (info) => {
-    const { response } = await dialog.showMessageBox({
-      message: `Hay una versión nueva (${info.version}).`,
-      buttons: ['Reiniciar y actualizar', 'Después'], cancelId: 1
-    });
-    if (response === 0) autoUpdater.quitAndInstall(true, true);
-  });
+  autoUpdater.on('update-downloaded', (info) => require('./actualizar')(info.version));
   autoUpdater.checkForUpdates().catch(() => {});
   const win = new BrowserWindow({ width: 1200, height: 850, autoHideMenuBar: true, icon: __dirname + '/build/icon.png', backgroundColor: '#0b141a' });
   win.webContents.session.on('will-download', (e, item) => {
