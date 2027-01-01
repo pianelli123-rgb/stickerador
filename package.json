@@ -64,8 +64,12 @@
     "tesseract.js": "^6.0.1"
   },
   "overrides": {
-    "electron-updater": {
-      "semver": "7.8.6"
+    "semver@^7": "7.8.6",
+    "minimatch@^9": "11.0.26",
+    "minimatch@^10": "11.0.26",
+    "tar": "8.2.2",
+    "@electron/universal": {
+      "minimatch": "11.0.26"
     }
   }
 }
