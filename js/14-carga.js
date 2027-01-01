@@ -7,14 +7,14 @@ capa.innerHTML='<section><img src="build/icon.png" alt=""><span>Cargando…</spa
 stage.append(capa);
 const etiquetaCarga=capa.querySelector('span');
 Object.assign(EN,{
-  '?Cargando?!':'Loading?!',
-  '?Cargando PDF!':'Loading PDF!',
-  '?Cargando imagen!':'Loading image!',
-  '?Cargando imagen PNG!':'Loading PNG image!',
-  '?Cargando imagen JPG!':'Loading JPG image!',
-  '?Cargando imagen JPEG!':'Loading JPEG image!',
-  '?Cargando imagen WEBP!':'Loading WEBP image!',
-  '?Cargando imagen GIF!':'Loading GIF image!',
+  '¡Cargando…!':'Loading…!',
+  '¡Cargando PDF!':'Loading PDF!',
+  '¡Cargando imagen!':'Loading image!',
+  '¡Cargando imagen PNG!':'Loading PNG image!',
+  '¡Cargando imagen JPG!':'Loading JPG image!',
+  '¡Cargando imagen JPEG!':'Loading JPEG image!',
+  '¡Cargando imagen WEBP!':'Loading WEBP image!',
+  '¡Cargando imagen GIF!':'Loading GIF image!',
   'Sticker eliminado.':'Sticker deleted.',
   'Eliminar':'Delete',
   'Editar texto':'Edit text',
@@ -24,15 +24,15 @@ Object.assign(EN,{
 translate();
 function tipoArchivoTexto(file){
   const esPdf=file.type==='application/pdf'||/\.pdf$/i.test(file.name||'');
-  if(esPdf) return '?Cargando PDF!';
+  if(esPdf) return '¡Cargando PDF!';
   let ext='';
   if(file.type&&file.type.startsWith('image/')){
     ext=file.type.slice(6).replace('+xml','').toUpperCase();
   }else if(file.name&&file.name.includes('.')){
     ext=file.name.split('.').pop().toUpperCase();
   }
-  if(['JPG','JPEG','PNG','WEBP','GIF'].includes(ext)) return '?Cargando imagen '+ext+'!';
-  return '?Cargando imagen!';
+  if(['JPG','JPEG','PNG','WEBP','GIF'].includes(ext)) return '¡Cargando imagen '+ext+'!';
+  return '¡Cargando imagen!';
 }
 const cargar=$('f').onchange;
 $('f').onchange=async e=>{
