@@ -3,7 +3,7 @@
 const REGLAS=[['CUIT',/\b\d{2}[- .]?\d{8}[- .]?\d\b/g],['CVU/CBU',/\d{22}/g],['Fecha',/\b\d{1,2}[\/-]\d{1,2}[\/-]\d{2,4}\b/g],
   ['Hora',/\b\d{1,2}:\d{2}(:\d{2})?\b/g],['Número',/\b(?=[A-Z0-9]*\d)[A-Z0-9]{10,}\b/g],['Alias',/\b[a-z]{2,}(\.[a-z]{2,}){2}\b/gi]];
 // lo que viene después de estas etiquetas, al principio del renglón
-const ETIQUETA=/^\W{0,3}(destino|destinatario|titular|banco|entidad receptora|psp(?!\s*:)|nombre( \/ raz[oó]n social)?|raz[oó]n social|(n\S{0,3}\s*)?operaci[oó]n|remitente:)(?![a-záéíóúñ])\s*:?\s*/i;
+const ETIQUETA=/^\W{0,3}((?:\S{0,3}\s*)?coelsa(?:\s*id)?|destino|destinatario|titular|banco|entidad receptora|psp(?!\s*:)|nombre( \/ raz[oó]n social)?|raz[oó]n social|(n\S{0,3}\s*)?operaci[oó]n|remitente:)(?![a-záéíóúñ])\s*:?\s*/i;
 // junta las palabras por altura: la etiqueta y su valor suelen quedar en columnas separadas
 const renglones=lineas=>{
   const filas=[];
