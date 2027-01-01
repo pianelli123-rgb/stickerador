@@ -6,7 +6,7 @@ Editor para agregar stickers, difuminar datos y recortar imágenes para apps de 
 
 
 ## [😁 Descarga aqui la app](https://github.com/pianelli123-rgb/stickerador/releases/latest/download/Stickerador-Instalador.exe)                                                                                                                     
-## [👌 EMOJIS][(https://github.com/pianelli123-rgb/stickerador/tree/7ca2fdc74659e20afaa1c0c0a587ec29079c9904/emojis)](https://github.com/pianelli123-rgb/stickerador/releases/download/emojis%2Fpack/emojis-pack.zip)
+## [👌 EMOJIS][(https://github.com/pianelli123-rgb/stickerador/tree/7ca2fdc74659e20afaa1c0c0a587ec29079c9904/emojis)]
 # Cómo instalar
 1. Descargá el archivo y abrilo.
 2. Si aparece "Windows protegió su PC", tocá **Más información** y **Ejecutar de todas formas**.
