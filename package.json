@@ -8,7 +8,8 @@
   "scripts": {
     "start": "electron .",
     "build": "electron-builder --win nsis",
-    "publicar": "node publicar.js"
+    "publicar": "node publicar.js",
+    "probar": "electron pruebas/humo.js"
   },
   "devDependencies": {
     "electron": "45.7.0",
