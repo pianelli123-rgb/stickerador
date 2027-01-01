@@ -2,11 +2,20 @@
 {
 const REGLAS=[['CUIT',/\b\d{2}[- .]?\d{8}[- .]?\d\b/g],['CVU/CBU',/\d{22}/g],['Fecha',/\b\d{1,2}[\/-]\d{1,2}[\/-]\d{2,4}\b/g],
   ['Hora',/\b\d{1,2}:\d{2}(:\d{2})?\b/g],['Número',/\b(?=[A-Z0-9]*\d)[A-Z0-9]{10,}\b/g],['Alias',/\b[a-z]{2,}(\.[a-z]{2,}){2}\b/gi]];
-// lo que viene después de estas etiquetas
-const ETIQUETA=/(nombre( \/ raz[oó]n social)?|raz[oó]n social|titular|destinatario|remitente:)\s*:?\s*/i;
+// lo que viene después de estas etiquetas, al principio del renglón
+const ETIQUETA=/^\W{0,3}(destino|destinatario|titular|banco|entidad receptora|psp(?!\s*:)|nombre( \/ raz[oó]n social)?|raz[oó]n social|(n\S{0,3}\s*)?operaci[oó]n|remitente:)(?![a-záéíóúñ])\s*:?\s*/i;
+// junta las palabras por altura: la etiqueta y su valor suelen quedar en columnas separadas
+const renglones=lineas=>{
+  const filas=[];
+  for(const w of lineas.flat().sort((a,b)=>(a.y0+a.y1)-(b.y0+b.y1))){
+    const f=filas.at(-1), centro=(w.y0+w.y1)/2;
+    if(f&&centro<f.abajo&&centro>f.arriba) f.ws.push(w); else filas.push({arriba:w.y0,abajo:w.y1,ws:[w]});
+  }
+  return filas.map(f=>f.ws.sort((a,b)=>a.x0-b.x0));
+};
 window.buscarDatos=lineas=>{
   const halla=[];
-  for(const palabras of lineas){
+  for(const palabras of renglones(lineas)){
     let texto='';const tramos=palabras.map(w=>{const a=texto.length;texto+=w.t+' ';return {...w,a,b:a+w.t.length}});
     const sumar=(tipo,a,b)=>{
       const ws=tramos.filter(w=>w.b>a&&w.a<b);if(!ws.length)return;
@@ -16,7 +25,8 @@ window.buscarDatos=lineas=>{
         halla.push({tipo,texto:ws.map(w=>w.t).join(' '),caja:c});
     };
     const e=ETIQUETA.exec(texto);
-    if(e&&texto.slice(e.index+e[0].length).trim()) sumar('Nombre',e.index+e[0].length,texto.length);
+    if(e&&texto.slice(e.index+e[0].length).trim()) sumar(e[1].replace(/:$/,''),e.index+e[0].length,texto.length);
+    if(/opera con cuentas/i.test(texto)) sumar('Pie',0,texto.length);
     for(const [tipo,re] of REGLAS) for(const m of texto.matchAll(re)) sumar(tipo,m.index,m.index+m[0].length);
   }
   return halla;
