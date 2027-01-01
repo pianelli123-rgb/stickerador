@@ -3,7 +3,7 @@
 const stage=document.querySelector('main>#stage');
 const capa=Object.assign(document.createElement('div'),{id:'cargando',hidden:true});
 capa.setAttribute('role','status');
-capa.innerHTML='<section><b>?</b><b>??</b><b>??</b><b>?</b><img src="build/icon.png" alt=""><span>?Cargando?!</span><div><i></i></div></section>';
+capa.innerHTML='<section><img src="build/icon.png" alt=""><span>Cargando…</span><div><i></i></div></section>';
 stage.append(capa);
 const etiquetaCarga=capa.querySelector('span');
 Object.assign(EN,{

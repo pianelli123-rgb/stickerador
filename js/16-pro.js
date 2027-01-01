@@ -53,6 +53,13 @@ setInterval(()=>{const c=$('#stage canvas'),tool=$('input[name=tool]:checked');
 { // zona de carga a todo el espacio y una sola fila de menú
   const s=document.createElement('style');
   s.textContent='main>#stage{position:relative;box-sizing:border-box;overflow:hidden!important}main>#stage #empty{position:absolute!important;inset:24px!important;width:auto!important;height:auto!important;max-width:none!important;max-height:none!important;min-height:0!important;margin:0!important;box-sizing:border-box;font-size:18px!important}';
-  if(navigator.userAgent.includes('Electron')) s.textContent+='main{grid-template-rows:0 minmax(0,1fr) 24px!important}#menubar{display:none!important}#gear{visibility:hidden}';
+  if(navigator.userAgent.includes('Electron')) s.textContent+='main{grid-template-rows:0 minmax(0,1fr) 24px!important}#menubar{display:none!important}';
   document.head.append(s);
+}
+{ // botón Opciones bien visible, arriba del panel derecho
+  const s=document.createElement('style');
+  s.textContent='#corner{position:relative!important;top:auto!important;right:auto!important;margin:0 0 8px}#corner #gear{width:100%;padding:8px!important;font-size:13px!important}#corner #ajustes{position:absolute!important;top:100%!important;right:0!important;left:0!important;width:auto!important;z-index:60}';
+  document.head.append(s);
+  const g=document.getElementById('gear');g.textContent='⚙ Opciones';
+  document.getElementById('side').prepend(document.getElementById('corner'));
 }

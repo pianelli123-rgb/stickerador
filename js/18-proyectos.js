@@ -25,15 +25,22 @@ elegir.onchange=async()=>{const f=elegir.files[0];elegir.value='';if(!f)return;
   try{await cargar(JSON.parse(await f.text()))}catch{avisar('No se pudo abrir ese proyecto.')}};
 document.body.append(elegir);
 let ultimo='', listo=false, habia=false;
-setInterval(async()=>{
+let cola=Promise.resolve();
+const guardar=async()=>{
   if(!listo) return;
   try{
     if(!base){ if(habia){await tx('readwrite',s=>s.delete('ultimo'));habia=false;ultimo=''} return }
-    const firma=JSON.stringify([base.width,base.height,boxes,stickers.map(s=>[s.x,s.y,s.w,s.rot,s.a,s.flip])]);
+    const firma=JSON.stringify([base.width,base.height,boxes,stickers.map(s=>[s.x,s.y,s.w,s.r,s.a,s.flip])]);
     if(firma===ultimo) return;
     await tx('readwrite',s=>s.put(datos(),'ultimo'));ultimo=firma;habia=true;
   }catch(e){console.warn('recuperación',e)}
-},4000);
+};
+// de a uno, y también lo llama la ventana antes de cerrarse
+window.guardarRecuperacion=()=>cola=cola.then(guardar);
+let espera;
+const pronto=()=>{clearTimeout(espera);espera=setTimeout(window.guardarRecuperacion,500)};
+addEventListener('pointerup',pronto,true);addEventListener('keyup',pronto,true);
+setInterval(window.guardarRecuperacion,2000);
 setTimeout(async()=>{
   try{
     const p=await tx('readonly',s=>s.get('ultimo'));

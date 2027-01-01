@@ -455,7 +455,7 @@ $('savejpeg').onclick=()=>exportAs('jpeg');
   panel.innerHTML=`
     <button type="button" id="btnMuestrearTexto">Muestrear zona</button>
     <input type="text" id="inpTextoReemplazo" placeholder="Nueva fecha, hora o nombre" style="flex:1;min-width:150px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)">
-    <label style="font-size:.8rem;display:flex;align-items:center;gap:4px">Tama?o
+    <label style="font-size:.8rem;display:flex;align-items:center;gap:4px">Tamaño
       <input type="number" id="inpTamTexto" min="8" max="200" value="22" style="width:62px;padding:5px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink)">
     </label>
     <label style="font-size:.8rem;display:flex;align-items:center;gap:4px">Fuente

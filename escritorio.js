@@ -16,7 +16,15 @@ exports.leer = () => {
 
 exports.armar = win => {
   win.once('ready-to-show', () => { if (guardado && guardado.max) win.maximize(); win.show(); });
-  win.on('close', () => {
+  let guardado_ok = false;
+  win.on('close', e => {
+    if (!guardado_ok) { // guardar el trabajo antes de cerrar, con 3 s de tope
+      e.preventDefault();
+      const tope = new Promise(ok => setTimeout(ok, 3000));
+      Promise.race([win.webContents.executeJavaScript('window.guardarRecuperacion&&guardarRecuperacion()'), tope])
+        .catch(() => {}).finally(() => { guardado_ok = true; if (!win.isDestroyed()) win.close(); });
+      return;
+    }
     try { fs.writeFileSync(archivo(), JSON.stringify({ bounds: win.getNormalBounds(), max: win.isMaximized() })); } catch {}
   });
   const clic = sel => () => win.webContents.executeJavaScript(`document.querySelector('${sel}')?.click()`, true);
