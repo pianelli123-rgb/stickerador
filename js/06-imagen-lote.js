@@ -65,6 +65,9 @@ files.onchange=async()=>{
     await $('f').onchange({target:{files:[f]}});
     if(base===before) continue;
     await window.applyTpl();
+    const paso=await window.revisarLote(i+1,list.length,f.name);
+    if(paso==='cancelar') break;
+    if(paso==='saltear') continue;
     const a=el('a',{href:URL.createObjectURL(await copyOut()),download:'lote_'+Date.now()+'_'+(i+1)+'.png'}); a.click(); window.addHist?.(c); ok++;
   }
   say('Listos '+ok+' de '+list.length+' en Descargas\\Stickerador. Revisá cada uno antes de enviarlo.');
@@ -75,7 +78,7 @@ sec('tplName').append(row(lab));
 const side=$('side'), bars=[...side.children];
 const saves=bars.find(n=>n.contains($('save')));
 saves.append(btn('Copiar',copy,{className:'main'}));
-const groups={'🙂 Stickers':[sec('pal'),sec('ssize'),sec('random')],'🔤 Texto':[sec('txt')],'✂️ Imagen':[sec('zoom')],'📋 Plantillas':[sec('tplName')],'💾 Exportar':[]};
+const groups={'Stickers':[sec('pal'),sec('ssize'),sec('random')],'Texto':[sec('txt')],'Imagen':[sec('zoom')],'Plantillas':[sec('tplName')],'Exportar':[]};
 const cats=el('div',{id:'cats'}), panels=[];
 Object.entries(groups).forEach(([name,kids],i)=>{
   const p=el('div',{className:'panel',hidden:i>0}); p.append(...kids);

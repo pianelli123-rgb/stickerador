@@ -13,3 +13,5 @@ p.build.files = [...new Set([...p.build.files, 'preload.js', 'ocr.js'])];
 p.build.asarUnpack = ['node_modules/tesseract.js/**', 'node_modules/tesseract.js-core/**', 'node_modules/@tesseract.js-data/**'];
 fs.writeFileSync('package.json', JSON.stringify(p, null, 2) + '\n');
 console.log('OCR agregado');
+cambiar('index.html', '<script src="js/20-detectar.js"></script>', '<script src="js/20-detectar.js"></script>\n<script src="js/21-lote-iconos.js"></script>');
+console.log('Lote e iconos agregados');

@@ -26,7 +26,7 @@ window.addHist=cv=>cv.toBlob(async blob=>{
   }catch(e){}
 },'image/png');
 panel.append(grid,el('button',{type:'button',textContent:'Borrar historial',onclick:async()=>{await run('readwrite',s=>s.clear());show()}}));
-const tab=el('button',{type:'button',textContent:'🕘 Historial',ariaPressed:'false'});
+const tab=el('button',{type:'button',textContent:'Historial',ariaPressed:'false'});
 tab.onclick=()=>{document.querySelectorAll('.panel').forEach(p=>p.hidden=p!==panel);[...$('cats').children].forEach(b=>b.ariaPressed=String(b===tab));show()};
 $('cats').append(tab); $('side').append(panel);
 }
