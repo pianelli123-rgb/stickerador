@@ -1,6 +1,7 @@
+// recuadro de difuminado elegido
+let bsel=null;
 {
 // recuadros de difuminado que se mueven y se ajustan
-let bsel=null, accion=null;
 const stage=document.createElement('div'); stage.id='stage'; c.before(stage); stage.append(c);
 const marco=document.createElement('div'); marco.id='marco'; marco.hidden=true;
 for(const [l,t] of [[0,0],[100,0],[0,100],[100,100]]){const i=document.createElement('i');i.style.left=l+'%';i.style.top=t+'%';marco.append(i)}
@@ -14,41 +15,11 @@ function ubicar(){
   marco.style.top=c.offsetTop+(view.y+bsel.y*view.z)*k+'px';
   marco.style.width=bsel.w*view.z*k+'px'; marco.style.height=bsel.h*view.z*k+'px';
 }
-const dibujar=draw; draw=()=>{dibujar();ubicar()};
+window.ubicarMarco=ubicar;
 addEventListener('resize',ubicar);
 const borrar=()=>{if(!bsel)return;boxes=boxes.filter(b=>b!==bsel);bsel=null;draw();record()};
 quitar.onclick=borrar;
 window.borrarRecuadro=()=>{if(marco.hidden) return false; borrar(); return true};
-const enBase=e=>{const p=pos(e);return{x:(p.x-view.x)/view.z,y:(p.y-view.y)/view.z}};
-const down=c.onpointerdown, move=c.onpointermove, up=c.onpointerup;
-c.onpointerdown=e=>{
-  if(!base||!enPix()||cropping) return down(e);
-  const q=enBase(e), r=handle()/view.z;
-  if(bsel&&boxes.includes(bsel)){
-    for(const [cx,cy] of [[0,0],[1,0],[0,1],[1,1]]){
-      if(Math.hypot(q.x-bsel.x-cx*bsel.w,q.y-bsel.y-cy*bsel.h)<=r){
-        // la esquina opuesta queda fija
-        accion={fx:bsel.x+(1-cx)*bsel.w,fy:bsel.y+(1-cy)*bsel.h}; c.setPointerCapture(e.pointerId); return;
-      }
-    }
-  }
-  bsel=[...boxes].reverse().find(b=>!b.pts&&q.x>=b.x&&q.x<=b.x+b.w&&q.y>=b.y&&q.y<=b.y+b.h)||null;
-  if(bsel){accion={dx:q.x-bsel.x,dy:q.y-bsel.y};c.setPointerCapture(e.pointerId);draw();return}
-  draw(); down(e);
-};
-c.onpointermove=e=>{
-  if(!accion) return move(e);
-  const q=enBase(e);
-  q.x=Math.max(0,Math.min(base.width,q.x)); q.y=Math.max(0,Math.min(base.height,q.y));
-  if('fx' in accion){bsel.x=Math.min(q.x,accion.fx);bsel.y=Math.min(q.y,accion.fy);bsel.w=Math.max(8,Math.abs(q.x-accion.fx));bsel.h=Math.max(8,Math.abs(q.y-accion.fy))}
-  else{bsel.x=Math.max(0,Math.min(base.width-bsel.w,q.x-accion.dx));bsel.y=Math.max(0,Math.min(base.height-bsel.h,q.y-accion.dy))}
-  draw();
-};
-c.onpointerup=e=>{
-  if(accion){accion=null;return}
-  const antes=boxes.length; up(e);
-  if(enPix()&&boxes.length>antes){bsel=boxes[boxes.length-1];draw()}
-};
 document.querySelectorAll('[name=tool]').forEach(r=>r.addEventListener('change',ubicar));
 
 // ayuda de tres pasos

@@ -116,9 +116,6 @@ stage.addEventListener('contextmenu',e=>{
 addEventListener('pointerdown',e=>{if(menu&&!menu.contains(e.target))cerrar()},true);
 addEventListener('keydown',e=>{if(e.key==='Escape')cerrar()});
 addEventListener('resize',cerrar); addEventListener('blur',cerrar);
-// el click derecho no tiene que dibujar ni arrastrar
-const down=c.onpointerdown;
-c.onpointerdown=e=>{if(e.button!==2) down(e)};
 
 Object.assign(EN,{'Quitar imagen':'Remove image','¿Quitar la imagen?':'Remove the image?','Se pierden los stickers y difuminados de esta imagen.':'Stickers and blurs on this image will be lost.','Quitar':'Remove','Cancelar':'Cancel','Imagen quitada.':'Image removed.','Sticker copiado.':'Sticker copied.','Pegar':'Paste','Cortar':'Cut','Poner emoji al azar':'Add random emoji','Elegir plantilla':'Choose template','No hay plantillas guardadas':'No saved templates','No hay ninguna imagen copiada.':'No image in the clipboard.','No se pudo pegar. Probá con Ctrl+V.':'Could not paste. Try Ctrl+V.','¿Desinstalar Stickerador?':'Uninstall Stickerador?','Se borran tus stickers, plantillas e historial. No se puede deshacer.':'Your stickers, templates and history will be deleted. This cannot be undone.','Desinstalar':'Uninstall','Actualizar ahora':'Update now','Después':'Later'});
 translate();

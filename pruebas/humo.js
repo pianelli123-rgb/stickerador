@@ -38,6 +38,42 @@ const pagina = `(async () => {
   $('save').disabled = false; $('save').click(); for (let i = 0; i < 150 && !salida; i++) await esperar(100);
   await esperar(1000);
   revisar('Exporta PNG', salida && salida.type === 'image/png' && salida.size > 1000);
+  // mouse: se mandan los mismos eventos que genera el puntero
+  c.setPointerCapture = () => {};
+  const mouse = async (tipo, x, y, button = 0) => {
+    const r = c.getBoundingClientRect(), k = r.width / c.width;
+    c.dispatchEvent(new PointerEvent(tipo, { bubbles: true, pointerId: 1, button, clientX: r.left + x * k, clientY: r.top + y * k }));
+    await esperar(60);
+  };
+  const arrastrar = async (x1, y1, x2, y2, button = 0) => {
+    await mouse('pointerdown', x1, y1, button); await mouse('pointermove', (x1 + x2) / 2, (y1 + y2) / 2);
+    await mouse('pointermove', x2, y2); await mouse('pointerup', x2, y2, button);
+  };
+  const herramienta = v => { const i = document.querySelector('[name=tool][value=' + v + ']'); i.checked = true; i.dispatchEvent(new Event('change', { bubbles: true })); };
+  const cerca = (a, b) => Math.abs(a - b) < 4;
+
+  boxes = []; stickers = [{ x: 100, y: 100, w: 100, h: 100, r: 0, item: rojo }]; sel = null; draw();
+  herramienta('move'); await arrastrar(150, 150, 300, 250);
+  revisar('Arrastra un sticker', cerca(stickers[0].x, 250) && cerca(stickers[0].y, 200));
+  await arrastrar(300, 250, 400, 400, 2);
+  revisar('El click derecho no arrastra', cerca(stickers[0].x, 250));
+
+  herramienta('pix'); await arrastrar(100, 500, 300, 600);
+  revisar('Crea un recuadro', boxes.length === 1 && cerca(boxes[0].x, 100) && cerca(boxes[0].w, 200));
+  await arrastrar(200, 550, 250, 650);
+  revisar('Mueve el recuadro', boxes.length === 1 && cerca(boxes[0].x, 150) && cerca(boxes[0].y, 600));
+  await arrastrar(350, 700, 450, 750);
+  revisar('Cambia el tamano por la esquina', boxes.length === 1 && cerca(boxes[0].w, 300) && cerca(boxes[0].h, 150));
+
+  herramienta('blur'); await arrastrar(50, 300, 200, 350);
+  revisar('Difumina con pincel', boxes.length === 2 && boxes[1].pts.length === 3);
+
+  herramienta('move'); sel = null; draw();
+  pasos.push(['imagen', c.toDataURL()]);
+
+  [...document.querySelectorAll('button')].find(b => b.textContent.trim() === 'Recortar').click();
+  await arrastrar(50, 50, 450, 650);
+  revisar('Recorta', cerca(c.width, 400) && cerca(c.height, 600));
   return pasos;
 })()`;
 
@@ -50,6 +86,8 @@ app.whenReady().then(async () => {
   try {
     await win.loadFile(path.join(__dirname, '..', 'index.html'));
     for (const [nombre, ok] of await win.webContents.executeJavaScript(pagina)) {
+      // con la variable FOTO se guarda como quedo el dibujo, para comparar cambios
+      if (nombre === 'imagen') { if (process.env.FOTO) fs.writeFileSync(process.env.FOTO, ok); continue; }
       console.log((ok ? 'OK     ' : 'FALLA  ') + nombre);
       if (!ok) fallas++;
     }

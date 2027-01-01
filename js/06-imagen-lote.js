@@ -22,11 +22,7 @@ function rotate(){
   stickers=stickers.map(s=>({...s,x:H-(s.y+s.h/2)-s.w/2,y:s.x+s.w/2-s.h/2,r:s.r+Math.PI/2}));
   setBase(o);
 }
-const down=c.onpointerdown, move=c.onpointermove, up=c.onpointerup;
-c.onpointerdown=e=>{if(!cropping) return down(e); c.setPointerCapture(e.pointerId); drag=pos(e)};
-c.onpointermove=e=>{if(!cropping) return move(e); if(drag){drag.to=pos(e);draw()}};
-c.onpointerup=e=>{
-  if(!cropping) return up(e);
+window.terminarRecorte=e=>{
   if(!drag) return;
   const p=pos(e), x0=Math.max(0,Math.min(p.x,drag.x)), y0=Math.max(0,Math.min(p.y,drag.y));
   const w=Math.min(c.width,Math.max(p.x,drag.x))-x0, hh=Math.min(c.height,Math.max(p.y,drag.y))-y0;

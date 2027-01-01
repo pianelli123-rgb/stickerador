@@ -172,14 +172,20 @@ function autoLayout(){
   draw();
 }
 
+// cada difuminado se calcula una sola vez mientras no cambie
+const mosaicos=new WeakMap();
 function pixelate(b){
   if(b.w<2||b.h<2) return;
-  const k=Math.max(8,c.width/50);
-  const t=document.createElement('canvas');
-  t.width=Math.max(1,Math.round(b.w/k)); t.height=Math.max(1,Math.round(b.h/k));
-  const g=t.getContext('2d'); g.imageSmoothingQuality='high';
-  g.drawImage(base,b.x,b.y,b.w,b.h,0,0,t.width,t.height);
-  x.imageSmoothingEnabled=false; x.drawImage(t,b.x,b.y,b.w,b.h); x.imageSmoothingEnabled=true;
+  const clave=[b.x,b.y,b.w,b.h,c.width].join();
+  let m=mosaicos.get(b);
+  if(!m||m.clave!==clave||m.base!==base){
+    const k=Math.max(8,c.width/50), t=document.createElement('canvas');
+    t.width=Math.max(1,Math.round(b.w/k)); t.height=Math.max(1,Math.round(b.h/k));
+    const g=t.getContext('2d'); g.imageSmoothingQuality='high';
+    g.drawImage(base,b.x,b.y,b.w,b.h,0,0,t.width,t.height);
+    mosaicos.set(b,m={clave,base,t});
+  }
+  x.imageSmoothingEnabled=false; x.drawImage(m.t,b.x,b.y,b.w,b.h); x.imageSmoothingEnabled=true;
 }
 function makeSoft(){
   const k=c.width/70, t=document.createElement('canvas');
@@ -235,6 +241,7 @@ function draw(){
   }
   $('del').disabled=!sel;
   $('undo').disabled=at<1; $('redo').disabled=at>=hist.length-1;
+  window.ubicarMarco?.();
 }
 const loadImg=file=>new Promise((ok,no)=>{
   const i=new Image(), u=URL.createObjectURL(file);
@@ -371,46 +378,6 @@ $('clearAll').onclick=()=>{stickers=[];sel=null;draw()};
 $('zoom').oninput=show;
 const center=()=>{cam.x=cam.y=0;$('zoom').value=100;show()};
 $('center').onclick=center;
-c.onpointerdown=e=>{
-  if(!base) return;
-  c.setPointerCapture(e.pointerId);
-  const p=pos(e); fingers.set(e.pointerId,p);
-  const q={x:(p.x-view.x)/view.z,y:(p.y-view.y)/view.z};
-  if(tool()==='pan'){pan={x:e.clientX-cam.x,y:e.clientY-cam.y};return}
-  if(tool()==='move'){
-    if(fingers.size===2&&sel){pinch={d:spread(),w:sel.w};grab=null;scaling=false;return}
-    if(sel&&Math.hypot(p.x-sel.x-sel.w,p.y-sel.y-sel.h)<=handle()*1.5){scaling=true;return}
-    sel=[...stickers].reverse().find(s=>p.x>=s.x&&p.x<=s.x+s.w&&p.y>=s.y&&p.y<=s.y+s.h)||null;
-    if(sel){grab={x:p.x-sel.x,y:p.y-sel.y};stickers.splice(stickers.indexOf(sel),1);stickers.push(sel);$('ssize').value=sel.w/c.width*100}
-    draw();
-  }else if(tool()==='blur'||tool()==='draw'){
-    stroke={pts:[q],w:c.width*$('size').value/100/view.z*(tool()==='draw'?.4:1),color:tool()==='draw'?$('pcol').value:null}; boxes.push(stroke); draw();
-  }else drag={x:p.x,y:p.y};
-};
-c.onpointermove=e=>{
-  const p=pos(e);
-  if(fingers.has(e.pointerId)) fingers.set(e.pointerId,p);
-  if(pan){cam.x=e.clientX-pan.x;cam.y=e.clientY-pan.y;show()}
-  else if(pinch&&fingers.size===2) resize(pinch.w*spread()/pinch.d);
-  else if(scaling) resize(2*Math.max(p.x-sel.x-sel.w/2,p.y-sel.y-sel.h/2));
-  else if(grab){sel.x=p.x-grab.x;sel.y=p.y-grab.y;draw()}
-  else if(stroke){stroke.pts.push({x:(p.x-view.x)/view.z,y:(p.y-view.y)/view.z});draw()}
-  else if(drag){drag.to=p;draw()}
-};
-c.onpointercancel=e=>{fingers.delete(e.pointerId);stroke=drag=grab=pinch=pan=null;scaling=false;draw()};
-c.onpointerup=e=>{
-  fingers.delete(e.pointerId);
-  stroke=grab=pinch=pan=null; scaling=false;
-  if(!drag) return;
-  const p=pos(e), x0=Math.max(0,Math.min(p.x,drag.x)), y0=Math.max(0,Math.min(p.y,drag.y));
-  const b={x:x0,y:y0,w:Math.min(c.width,Math.max(p.x,drag.x))-x0,h:Math.min(c.height,Math.max(p.y,drag.y))-y0};
-  drag=null;
-  if(b.w>5&&b.h>5){
-    const l=Math.max(0,(b.x-view.x)/view.z), t=Math.max(0,(b.y-view.y)/view.z);
-    boxes.push({x:l,y:t,w:Math.min(base.width,(b.x+b.w-view.x)/view.z)-l,h:Math.min(base.height,(b.y+b.h-view.y)/view.z)-t});
-  }
-  draw();
-};
 $('mix').onclick=autoLayout;
 const snap=()=>({s:stickers.map(o=>({...o})),b:boxes.map(o=>({...o,pts:o.pts&&[...o.pts]})),v:{...view}});
 const sign=h=>JSON.stringify(h,(k,v)=>k==='item'&&typeof v!=='string'?own.indexOf(v):v);
