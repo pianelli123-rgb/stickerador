@@ -18,8 +18,11 @@ app.whenReady().then(() => {
   autoUpdater.on('update-downloaded', (info) => require('./actualizar')(info.version, info.releaseNotes));
   autoUpdater.autoInstallOnAppQuit = false; // solo actualiza si tocan "Actualizar ahora"
   autoUpdater.checkForUpdates().catch(() => {});
-  const win = new BrowserWindow({ width: 1200, height: 850, show: false, minWidth: 900, minHeight: 600, ...require('./escritorio').leer(), icon: __dirname + '/build/icon.png', backgroundColor: '#0b141a' });
+  const win = new BrowserWindow({ width: 1200, height: 850, show: false, webPreferences: { preload: require('path').join(__dirname, 'preload.js') }, minWidth: 900, minHeight: 600, ...require('./escritorio').leer(), icon: __dirname + '/build/icon.png', backgroundColor: '#0b141a' });
   require('./escritorio').armar(win);
+  const { ipcMain } = require('electron');
+  ipcMain.removeHandler('ocr');
+  ipcMain.handle('ocr', (e, png) => require('./ocr').leer(png, require('electron').app.getPath('userData')));
   let abrir;
   win.webContents.session.on('will-download', (e, item) => {
     // al terminar, mostrar el archivo en su carpeta (una sola vez si son varios)

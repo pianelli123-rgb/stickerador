@@ -1,57 +1,66 @@
 {
- "name": "stickerador",
- "productName": "Stickerador",
- "version": "1.3.24",
- "description": "Stickerador",
- "author": "Lucas",
- "main": "main.js",
- "scripts": {
-  "start": "electron .",
-  "build": "electron-builder --win nsis",
-  "publicar": "node publicar.js"
- },
- "devDependencies": {
-  "electron": "45.7.0",
-  "electron-builder": "26.18.1",
-  "resedit": "1.7.2"
- },
- "build": {
-  "appId": "ar.stickerador",
-  "files": [
-   "main.js",
-   "index.html",
-   "pdf.min.js",
-   "pdf.worker.min.js",
-   "build/icon.png",
-   "actualizar.js",
-   "confirmar.js",
-   "escritorio.js",
-   "estilos.css",
-   "js/**"
-  ],
-  "win": {
-   "target": "nsis",
-   "signAndEditExecutable": false,
-   "icon": "build/icon.ico"
+  "name": "stickerador",
+  "productName": "Stickerador",
+  "version": "1.3.24",
+  "description": "Stickerador",
+  "author": "Lucas",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win nsis",
+    "publicar": "node publicar.js"
   },
-  "afterPack": "build/icono.js",
-  "nsis": {
-   "artifactName": "Stickerador-Instalador.exe",
-   "createDesktopShortcut": "always",
-   "createStartMenuShortcut": true,
-   "installerIcon": "build/icon.ico",
-   "uninstallerIcon": "build/icon.ico",
-   "deleteAppDataOnUninstall": true
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.1",
+    "resedit": "1.7.2"
   },
-  "publish": [
-   {
-    "provider": "github",
-    "owner": "pianelli123-rgb",
-    "repo": "stickerador"
-   }
-  ]
- },
- "dependencies": {
-  "electron-updater": "6.8.12"
- }
+  "build": {
+    "appId": "ar.stickerador",
+    "files": [
+      "main.js",
+      "index.html",
+      "pdf.min.js",
+      "pdf.worker.min.js",
+      "build/icon.png",
+      "actualizar.js",
+      "confirmar.js",
+      "escritorio.js",
+      "estilos.css",
+      "js/**",
+      "preload.js",
+      "ocr.js"
+    ],
+    "win": {
+      "target": "nsis",
+      "signAndEditExecutable": false,
+      "icon": "build/icon.ico"
+    },
+    "afterPack": "build/icono.js",
+    "nsis": {
+      "artifactName": "Stickerador-Instalador.exe",
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "deleteAppDataOnUninstall": true
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "pianelli123-rgb",
+        "repo": "stickerador"
+      }
+    ],
+    "asarUnpack": [
+      "node_modules/tesseract.js/**",
+      "node_modules/tesseract.js-core/**",
+      "node_modules/@tesseract.js-data/**"
+    ]
+  },
+  "dependencies": {
+    "@tesseract.js-data/spa": "^1.0.0",
+    "electron-updater": "6.8.12",
+    "tesseract.js": "^6.0.1"
+  }
 }
