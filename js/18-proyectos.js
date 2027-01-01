@@ -3,8 +3,13 @@
 const lienzo=src=>{const o=document.createElement('canvas');o.width=src.width;o.height=src.height;o.getContext('2d').drawImage(src,0,0);return o};
 const imagen=url=>new Promise((ok,mal)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=mal;i.src=url});
 const avisar=t=>cartel({titulo:t,si:'Entendido',no:null});
-const datos=()=>({app:'stickerador',v:1,base:lienzo(base).toDataURL(),boxes,
-  stickers:stickers.map(s=>typeof s.item==='string'?{...s}:{...s,item:null,png:lienzo(s.item).toDataURL()})});
+// cada imagen se convierte una sola vez: hacerlo en cada guardado trababa el arrastre
+const urls=new WeakMap(), url=img=>urls.get(img)||urls.set(img,lienzo(img).toDataURL()).get(img);
+let arrastrando=false;
+addEventListener('pointerdown',e=>{if(e.target===c)arrastrando=true},true);
+for(const ev of ['pointerup','pointercancel','blur']) addEventListener(ev,()=>arrastrando=false,true);
+const datos=()=>({app:'stickerador',v:1,base:url(base),boxes,
+  stickers:stickers.map(s=>typeof s.item==='string'?{...s}:{...s,item:null,png:url(s.item)})});
 async function cargar(p){
   if(!p||p.app!=='stickerador'||!p.base) throw new Error('formato');
   const fondo=lienzo(await imagen(p.base)), cache={};
@@ -27,7 +32,7 @@ document.body.append(elegir);
 let ultimo='', listo=false, habia=false;
 let cola=Promise.resolve();
 const guardar=async()=>{
-  if(!listo) return;
+  if(!listo||arrastrando) return;
   try{
     if(!base){ if(habia){await tx('readwrite',s=>s.delete('ultimo'));habia=false;ultimo=''} return }
     const firma=JSON.stringify([base.width,base.height,boxes,stickers.map(s=>[s.x,s.y,s.w,s.r,s.a,s.flip])]);
