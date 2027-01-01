@@ -25,7 +25,10 @@ exports.armar = win => {
   Menu.setApplicationMenu(Menu.buildFromTemplate([
     { label: 'Archivo', submenu: [
       item('Abrir…', '#f', 'Ctrl+O'), item('Subir stickers…', '#own'), { type: 'separator' },
-      item('Exportar PNG', '#save', 'Ctrl+S'), item('Exportar JPG', '#savejpg', 'Ctrl+Shift+S'),
+      item('Abrir proyecto…', '#stk', 'Ctrl+Shift+O'),
+      { label: 'Guardar proyecto', accelerator: 'Ctrl+S', click: () => win.webContents.executeJavaScript('guardarProyecto()', true) },
+      { type: 'separator' },
+      item('Exportar PNG', '#save', 'Ctrl+E'), item('Exportar JPG', '#savejpg', 'Ctrl+Shift+E'),
       { type: 'separator' }, { label: 'Salir', role: 'quit' }] },
     // Ctrl+Z y Ctrl+Y ya los maneja el editor: acá solo se muestran
     { label: 'Editar', submenu: [
