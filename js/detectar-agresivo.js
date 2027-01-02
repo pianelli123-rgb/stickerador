@@ -12,10 +12,13 @@ window.buscarTodo=(lineas,alto)=>lineas.flatMap(palabras=>{
   const texto=palabras.map(w=>w.t).join(' ').trim();
   const utiles=palabras.filter(w=>/[a-z0-9áéíóúñ]{2,}|\d/i.test(w.t));
   if(!utiles.length) return [];
-  if(MONTO.test(texto)||TITULO.test(texto)||FECHA.test(texto)||HORA.test(texto)) return [];
+  const pie=/generad[oa] por|de generaci[oó]n/i.test(texto);
+  if(!pie&&(MONTO.test(texto)||TITULO.test(texto)||FECHA.test(texto)||HORA.test(texto))) return [];
   if(palabras[0].y0<alto*.12&&MARCA.test(texto)&&!/\d{4}/.test(texto)) return [];
   const x=Math.min(...utiles.map(w=>w.x0))-4, y=Math.min(...utiles.map(w=>w.y0))-4;
-  return [{x,y,w:Math.max(...utiles.map(w=>w.x1))+4-x,h:Math.max(...utiles.map(w=>w.y1))+4-y}];
+  const caja={x,y,w:Math.max(...utiles.map(w=>w.x1))+4-x,h:Math.max(...utiles.map(w=>w.y1))+4-y};
+  // debajo de "generado por" va la fecha de generacion, que a veces no se lee
+  return /generad[oa] por/i.test(texto)?[caja,{...caja,y:caja.y+caja.h,h:caja.h*2}]:[caja];
 });
 
 const rail=document.getElementById('rail');

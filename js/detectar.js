@@ -47,7 +47,13 @@ window.buscarDatos=lineas=>{
         if(!halla.some(h=>h.tipo==='Nombre'&&h.caja.y===y)) halla.push({tipo:'Nombre',texto:escrito(ws),caja:{x,y,w:Math.max(...ws.map(w=>w.x1))+4-x,h:Math.max(...ws.map(w=>w.y1))+4-y}});
       }
     }
-    if(/opera con cuentas/i.test(texto)) sumar('Pie',0,texto.length);
+    // el pie se tapa entero, incluida la fecha de generacion
+    if(/opera con cuentas|generad[oa] por|de generaci[oó]n/i.test(texto)) sumar('Pie',0,texto.length);
+    // la fecha de generacion va justo abajo y es tan chica que a veces no se lee
+    if(/generad[oa] por/i.test(texto)){
+      const x=Math.min(...palabras.map(w=>w.x0))-4, y=Math.max(...palabras.map(w=>w.y1)), alto=y-Math.min(...palabras.map(w=>w.y0));
+      halla.push({tipo:'Pie',texto:'Fecha de generación',caja:{x,y:y+2,w:Math.max(...palabras.map(w=>w.x1))+4-x,h:alto*3}});
+    }
     for(const [tipo,re] of REGLAS) for(const m of texto.matchAll(re)) sumar(tipo,m.index,m.index+m[0].length);
   }
   return halla;
