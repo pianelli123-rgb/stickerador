@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="350" height="88" viewBox="0 0 350 88" role="img" aria-label="Descargar pack de emojis y stickers">
+  <defs>
+    <linearGradient id="gp" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0ea5e9" />
+      <stop offset="100%" stop-color="#0d9488" />
+    </linearGradient>
+    <linearGradient id="bp" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.75" />
+      <stop offset="100%" stop-color="#0d9488" stop-opacity="0.45" />
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="348" height="86" rx="16" fill="#0d171f" stroke="url(#bp)" stroke-width="1.5" />
+  <rect x="16" y="19" width="50" height="50" rx="13" fill="url(#gp)" />
+  <path d="M30 37a2 2 0 0 1 2-2h5l2 3h11a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H32a2 2 0 0 1-2-2V37z" fill="none" stroke="#ffffff" stroke-width="2" stroke-linejoin="round" />
+  <path d="M41 42.5v6m-3-3h6" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+  <text x="80" y="30" font-family="system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="1.2" fill="#38bdf8">RECURSO EXTRA · OPCIONAL</text>
+  <text x="80" y="51" font-family="system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif" font-size="17" font-weight="700" fill="#f8fafc">Pack de Stickers</text>
+  <text x="80" y="68" font-family="system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif" font-size="10.8" fill="#94a3b8">emojis-pack.zip · 125 KB</text>
+  <circle cx="310" cy="44" r="19" fill="url(#gp)" />
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0,-1; 0,2; 0,-1" dur="1.9s" begin="0.35s" repeatCount="indefinite" />
+    <path d="M310 36.5v10m-4.5-4.5L310 46.5l4.5-4.5" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <path d="M303 51h14" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
+</svg>
+banner.svg
