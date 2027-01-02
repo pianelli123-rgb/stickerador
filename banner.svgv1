@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="350" height="88" viewBox="0 0 350 88" role="img" aria-label="Descargar instalador de Windows">
+  <defs>
+    <linearGradient id="gi" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#22c55e" />
+      <stop offset="100%" stop-color="#0d9488" />
+    </linearGradient>
+    <linearGradient id="bi" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#22c55e" stop-opacity="0.75" />
+      <stop offset="100%" stop-color="#0d9488" stop-opacity="0.45" />
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="348" height="86" rx="16" fill="#0d171f" stroke="url(#bi)" stroke-width="1.5" />
+  <rect x="16" y="19" width="50" height="50" rx="13" fill="url(#gi)" />
+  <rect x="31" y="34" width="9" height="9" rx="1.8" fill="#ffffff" />
+  <rect x="42" y="34" width="9" height="9" rx="1.8" fill="#ffffff" />
+  <rect x="31" y="45" width="9" height="9" rx="1.8" fill="#ffffff" />
+  <rect x="42" y="45" width="9" height="9" rx="1.8" fill="#ffffff" />
+  <text x="80" y="30" font-family="system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="1.2" fill="#34d399">DESCARGA DIRECTA · WINDOWS</text>
+  <text x="80" y="51" font-family="system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif" font-size="17" font-weight="700" fill="#f8fafc">Instalador Stickerador</text>
+  <text x="80" y="68" font-family="system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif" font-size="10.8" fill="#94a3b8">Stickerador-Instalador.exe · 136 MB</text>
+  <circle cx="310" cy="44" r="19" fill="url(#gi)" />
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0,-1; 0,2; 0,-1" dur="1.9s" repeatCount="indefinite" />
+    <path d="M310 36.5v10m-4.5-4.5L310 46.5l4.5-4.5" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <path d="M303 51h14" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
+</svg>
+banner.svg
