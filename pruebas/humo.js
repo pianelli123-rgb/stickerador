@@ -58,6 +58,10 @@ const pagina = `(async () => {
   await arrastrar(300, 250, 400, 400, 2);
   revisar('El click derecho no arrastra', cerca(stickers[0].x, 250));
 
+  c.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true }));
+  [...document.querySelectorAll('#menu button')].find(b => b.textContent === 'Quitar todos los stickers')?.click();
+  revisar('Quita todos los stickers desde el menu', stickers.length === 0);
+
   herramienta('pix'); await arrastrar(100, 500, 300, 600);
   revisar('Crea un recuadro', boxes.length === 1 && cerca(boxes[0].x, 100) && cerca(boxes[0].w, 200));
   await arrastrar(200, 550, 250, 650);

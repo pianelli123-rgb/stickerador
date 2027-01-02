@@ -92,6 +92,7 @@ stage.addEventListener('contextmenu',e=>{
   item('Pegar',pegar);
   item('Cortar',cortar,!base);
   item('Poner emoji al azar',()=>poner(AZAR[Math.random()*AZAR.length|0]),!base);
+  item('Quitar todos los stickers',()=>{stickers=[];sel=null;draw();record()},!stickers.length);
   item('Quitar imagen',preguntarQuitar,!base);
   menu.append(el('small',{textContent:'Elegir plantilla'}));
   const nombres=[...$('tplList').options].map(o=>o.value);
@@ -105,7 +106,7 @@ addEventListener('pointerdown',e=>{if(menu&&!menu.contains(e.target))cerrar()},t
 addEventListener('keydown',e=>{if(e.key==='Escape')cerrar()});
 addEventListener('resize',cerrar); addEventListener('blur',cerrar);
 
-Object.assign(EN,{'Quitar imagen':'Remove image','¿Quitar la imagen?':'Remove the image?','Se pierden los stickers y difuminados de esta imagen.':'Stickers and blurs on this image will be lost.','Quitar':'Remove','Cancelar':'Cancel','Imagen quitada.':'Image removed.','Sticker copiado.':'Sticker copied.','Pegar':'Paste','Cortar':'Cut','Poner emoji al azar':'Add random emoji','Elegir plantilla':'Choose template','No hay plantillas guardadas':'No saved templates','No hay ninguna imagen copiada.':'No image in the clipboard.','No se pudo pegar. Probá con Ctrl+V.':'Could not paste. Try Ctrl+V.','¿Desinstalar Stickerador?':'Uninstall Stickerador?','Se borran tus stickers, plantillas e historial. No se puede deshacer.':'Your stickers, templates and history will be deleted. This cannot be undone.','Desinstalar':'Uninstall','Actualizar ahora':'Update now','Después':'Later'});
+Object.assign(EN,{'Quitar todos los stickers':'Remove all stickers','Quitar imagen':'Remove image','¿Quitar la imagen?':'Remove the image?','Se pierden los stickers y difuminados de esta imagen.':'Stickers and blurs on this image will be lost.','Quitar':'Remove','Cancelar':'Cancel','Imagen quitada.':'Image removed.','Sticker copiado.':'Sticker copied.','Pegar':'Paste','Cortar':'Cut','Poner emoji al azar':'Add random emoji','Elegir plantilla':'Choose template','No hay plantillas guardadas':'No saved templates','No hay ninguna imagen copiada.':'No image in the clipboard.','No se pudo pegar. Probá con Ctrl+V.':'Could not paste. Try Ctrl+V.','¿Desinstalar Stickerador?':'Uninstall Stickerador?','Se borran tus stickers, plantillas e historial. No se puede deshacer.':'Your stickers, templates and history will be deleted. This cannot be undone.','Desinstalar':'Uninstall','Actualizar ahora':'Update now','Después':'Later'});
 translate();
 }
 
