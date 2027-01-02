@@ -1,6 +1,6 @@
 // Detecta datos sensibles y propone taparlos
 {
-const REGLAS=[['CUIT',/\b\d{2}[- .]?\d{8}[- .]?\d\b/g],['CVU/CBU',/\d{22}/g],['Número',/\b(?=[A-Z0-9]*\d)[A-Z0-9]{10,}\b/g],['Alias',/\b[a-z]{2,}(\.[a-z]{2,}){2}\b/gi]];
+const REGLAS=[['Código',/\b(?:[0-9a-z]{3,}-){3,}[0-9a-z]{3,}\b/gi],['CUIT',/\b\d{2}[- .]?\d{8}[- .]?\d\b/g],['CVU/CBU',/\d{22}/g],['Número',/\b(?=[A-Z0-9]*\d)[A-Z0-9]{10,}\b/g],['Alias',/\b[a-z]{2,}(\.[a-z]{2,}){2}\b/gi]];
 // lo que viene después de estas etiquetas, al principio del renglón
 const ETIQUETA=/^\W{0,3}((?:\S{0,3}\s*)?coelsa(?:\s*id)?|destino|destinatario|titular|banco|entidad receptora|psp(?!\s*:)|nombre( \/ raz[oó]n social)?|raz[oó]n social|(n\S{0,3}\s*)?operaci[oó]n|remitente:)(?![a-záéíóúñ])\s*:?\s*/i;
 // junta las palabras por altura: la etiqueta y su valor suelen quedar en columnas separadas
@@ -12,9 +12,16 @@ const renglones=lineas=>{
   }
   return filas.map(f=>f.ws.sort((a,b)=>a.x0-b.x0));
 };
+// el nombre va arriba del banco o billetera, o abajo de estos titulos
+const TITULO_NOMBRE=/^\W*(cuenta (de )?(origen|destino)|origen y destino)\W*$/i;
+const BANCO=/^(\W*\S{1,2}\s+)?(mercado\s?pa\w{1,2}|naranja\s?x|brubank|ual[aá]|lemon|personal pay|cuenta dni|modo|prex|belo|(banco|bbva|galicia|santander|macro|supervielle|icbc|hsbc)\b[^:\d]{0,30})\W*$/i;
+const NO_ES_NOMBRE=/comprobante|transferencia|cuenta|origen|destino|enviaste|recibiste|motivo/i;
+// despues de este titulo, el codigo viene en el renglon de abajo
+const TITULO_CODIGO=/c[oó]digo de (transacci[oó]n|identificaci[oó]n)/i;
 window.buscarDatos=lineas=>{
   const halla=[];
-  for(const palabras of renglones(lineas)){
+  const filas=renglones(lineas), escrito=f=>f.map(w=>w.t).join(' ');
+  for(const [i,palabras] of filas.entries()){
     let texto='';const tramos=palabras.map(w=>{const a=texto.length;texto+=w.t+' ';return {...w,a,b:a+w.t.length}});
     const sumar=(tipo,a,b)=>{
       const ws=tramos.filter(w=>w.b>a&&w.a<b);if(!ws.length)return;
@@ -25,6 +32,18 @@ window.buscarDatos=lineas=>{
     };
     const e=ETIQUETA.exec(texto);
     if(e&&texto.slice(e.index+e[0].length).trim()) sumar(e[1].replace(/:$/,''),e.index+e[0].length,texto.length);
+    const antes=filas[i-1];
+    if(antes&&TITULO_CODIGO.test(escrito(antes))) sumar('Código',0,texto.length);
+    const arriba=antes&&BANCO.test(texto.trim())&&palabras[0].y0-antes[0].y1<(antes[0].y1-antes[0].y0)*2.5?antes:null;
+    const abajo=antes&&TITULO_NOMBRE.test(escrito(antes))?palabras:null;
+    for(const fila of [arriba,abajo]) if(fila&&!NO_ES_NOMBRE.test(escrito(fila))){
+      // se saltea lo que el lector toma del logo
+      const ws=fila.filter(w=>/^[a-záéíóúñü.'-]{2,}$/i.test(w.t)&&!/^(nx|mp)$/i.test(w.t));
+      if(ws.length>1){
+        const x=Math.min(...ws.map(w=>w.x0))-4,y=Math.min(...ws.map(w=>w.y0))-4;
+        if(!halla.some(h=>h.tipo==='Nombre'&&h.caja.y===y)) halla.push({tipo:'Nombre',texto:escrito(ws),caja:{x,y,w:Math.max(...ws.map(w=>w.x1))+4-x,h:Math.max(...ws.map(w=>w.y1))+4-y}});
+      }
+    }
     if(/opera con cuentas/i.test(texto)) sumar('Pie',0,texto.length);
     for(const [tipo,re] of REGLAS) for(const m of texto.matchAll(re)) sumar(tipo,m.index,m.index+m[0].length);
   }

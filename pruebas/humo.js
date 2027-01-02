@@ -74,6 +74,10 @@ const pagina = `(async () => {
   [...document.querySelectorAll('button')].find(b => b.textContent.trim() === 'Recortar').click();
   await arrastrar(50, 50, 450, 650);
   revisar('Recorta', cerca(c.width, 400) && cerca(c.height, 600));
+  document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Delete', bubbles: true })); await esperar(300);
+  revisar('Muestra el cartel de quitar imagen', document.getElementById('confirmar'));
+  document.querySelector('#confirmar .si')?.click(); await esperar(300);
+  revisar('Quita la imagen', !base);
   return pasos;
 })()`;
 
