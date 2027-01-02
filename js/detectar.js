@@ -13,7 +13,7 @@ const renglones=lineas=>{
   return filas.map(f=>f.ws.sort((a,b)=>a.x0-b.x0));
 };
 // el nombre va arriba del banco o billetera, o abajo de estos titulos
-const TITULO_NOMBRE=/^\W*(cuenta (de )?(origen|destino)|origen y destino)\W*$/i;
+const TITULO_NOMBRE=/^\W*(\S{1,2}\s+)?(cuenta (de )?(origen|destino)|origen y destino|env[ií]a|destinatario|remitente|titular|de|para|(transferencia enviada|transferiste|le enviaste|enviaste)( a)?)\W*$/i;
 const BANCO=/^(\W*\S{1,2}\s+)?(mercado\s?pa\w{1,2}|naranja\s?x|brubank|ual[aá]|lemon|personal pay|cuenta dni|modo|prex|belo|(banco|bbva|galicia|santander|macro|supervielle|icbc|hsbc)\b[^:\d]{0,30})\W*$/i;
 const NO_ES_NOMBRE=/comprobante|transferencia|cuenta|origen|destino|enviaste|recibiste|motivo/i;
 // despues de este titulo, el codigo viene en el renglon de abajo
@@ -35,7 +35,10 @@ window.buscarDatos=lineas=>{
     const antes=filas[i-1];
     if(antes&&TITULO_CODIGO.test(escrito(antes))) sumar('Código',0,texto.length);
     const arriba=antes&&BANCO.test(texto.trim())&&palabras[0].y0-antes[0].y1<(antes[0].y1-antes[0].y0)*2.5?antes:null;
-    const abajo=antes&&TITULO_NOMBRE.test(escrito(antes))?palabras:null;
+    // entre el titulo y el nombre puede colarse un renglon de basura (un icono o un sticker)
+    const basura=f=>f&&f.filter(w=>/^[a-záéíóúñü.'-]{3,}$/i.test(w.t)).length===0;
+    const titulo=basura(antes)?filas[i-2]:antes;
+    const abajo=titulo&&!basura(palabras)&&TITULO_NOMBRE.test(escrito(titulo))?palabras:null;
     for(const fila of [arriba,abajo]) if(fila&&!NO_ES_NOMBRE.test(escrito(fila))){
       // se saltea lo que el lector toma del logo
       const ws=fila.filter(w=>/^[a-záéíóúñü.'-]{2,}$/i.test(w.t)&&!/^(nx|mp)$/i.test(w.t));
