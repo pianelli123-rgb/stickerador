@@ -9,8 +9,8 @@ Editor para agregar stickers, difuminar datos y recortar imágenes para apps de 
 
 | Qué descargar | Enlace directo |
 | :--- | :--- |
-| **Instalador de Windows (última versión)** | [Descargar instalador](https://github.com/pianelli123-rgb/stickerador/releases/latest/download/NOMBRE-INSTALADOR.exe) |
-| **Carpeta / Pack (.zip)** | [Descargar ZIP](https://github.com/pianelli123-rgb/stickerador/releases/download/TAG-DEL-PACK/ARCHIVO.zip) |
+| **Instalador de Windows (última versión)** | [Ir a la última versión](https://github.com/pianelli123-rgb/stickerador/releases/latest) |
+| **Pack de stickers / emojis (.zip)** | [Descargar emojis-pack.zip](https://github.com/pianelli123-rgb/stickerador/releases/download/emojis%2Fpack/emojis-pack.zip) |
 # Cómo instalar
 1. Descargá el archivo y abrilo.
 2. Si aparece "Windows protegió su PC", tocá **Más información** y **Ejecutar de todas formas**.
