@@ -21,3 +21,4 @@ ALAN PUTO
 
 <img width="1200" height="675" alt="image" src="https://github.com/user-attachments/assets/c9bc1abf-54c7-40b6-95f9-ddae006e5422" />
 
+| **Instalador de Windows (última versión)** | [Ir a la última versión](https://github.com/pianelli123-rgb/stickerador/releases/latest) |
