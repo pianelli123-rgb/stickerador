@@ -32,13 +32,9 @@
 
 <div align="center">
 
-<a href="https://github.com/pianelli123-rgb/stickerador/releases/latest/download/Stickerador-Instalador.exe">
-  <img src="./btn-instalador.svg" alt="Descargar Stickerador-Instalador.exe" width="350">
-</a>
-&nbsp;&nbsp;&nbsp;
-<a href="https://github.com/pianelli123-rgb/stickerador/releases/download/emojis%2Fpack/emojis-pack.zip">
-  <img src="./btn-pack.svg" alt="Descargar emojis-pack.zip" width="350">
-</a>
+<a href="https://github.com/pianelli123-rgb/stickerador/releases/latest/download/Stickerador-Instalador.exe"><img src="./btn-instalador.svg" alt="Descargar Stickerador-Instalador.exe" width="310"></a>
+&nbsp;&nbsp;
+<a href="https://github.com/pianelli123-rgb/stickerador/releases/download/emojis%2Fpack/emojis.zip"><img src="./btn-pack.svg" alt="Descargar emojis.zip" width="310"></a>
 
 <br>
 
@@ -47,7 +43,7 @@
 </div>
 
 > [!TIP]
-> ¿Primera vez con Stickerador? Bajá el **Instalador**, ejecutalo y después usá **Opciones → Subir stickers** si sumás el pack `.zip`. Cuando termines de editar una imagen, apretá **`Ctrl + C`** y pegala directo en el chat sin guardar archivos intermedios.
+> ¿Primera vez con Stickerador? Bajá el **Instalador**, ejecutalo y después usá **Stickers → Subir stickers** si sumás el pack `.zip`. Cuando termines de editar una imagen, apretá **`Ctrl + C`** y pegala directo en el chat sin guardar archivos intermedios.
 
 ---
 
@@ -121,7 +117,7 @@ flowchart LR
 
 1. Bajá **`Stickerador-Instalador.exe`** desde el botón de arriba y ejecutalo.
 2. Si aparece el aviso *"Windows protegió su PC"* (SmartScreen), tocá **Más información** → **Ejecutar de todas formas**.
-3. **Para sumar el pack de stickers:** descargá y descomprimí **`emojis-pack.zip`**. En la app abrí **Stickers → Subir stickers** y elegí los archivos de la carpeta.
+3. **Para sumar el pack de stickers:** descargá y descomprimí **`emojis.zip`**. En la app abrí **Stickers → Subir stickers** y elegí los archivos de la carpeta.
 4. **Actualizaciones y versiones:** la app avisa sola cuando sale un release nuevo. Para probar o volver a una versión anterior, abrí **Opciones → Versiones**.
 5. **Desinstalar:** dentro de la app, entrá a **Opciones → Desinstalar Stickerador**.
 
@@ -153,11 +149,11 @@ flowchart LR
 
 El motor (`tesseract.js` + modelo de español empaquetado) lee la imagen localmente y te propone recuadros para tapar en los siguientes campos antes de confirmar:
 
-* Fechas y horas
-* Nombres y datos de destino
-* CUIT y CVU / CBU
-* Alias, banco y entidad receptora
-* Línea de PSP, número de operación y pie de página
+- Fechas y horas
+- Nombres y datos de destino
+- CUIT y CVU / CBU
+- Alias, banco y entidad receptora
+- Línea de PSP, número de operación y pie de página
 
 Vos decidís con casillas cuáles dejar tapados y cuáles desmarcar antes de aplicar el difuminado.
 
@@ -168,11 +164,11 @@ Vos decidís con casillas cuáles dejar tapados y cuáles desmarcar antes de apl
 <summary><b>🛠️ Cómo funciona por dentro (privacidad y arquitectura)</b></summary>
 <br>
 
-* **Motor de escritorio:** Electron + menú nativo + `electron-updater` apuntando directo a GitHub Releases (`latest.yml` + `blockmap` para actualizaciones diferenciales).
-* **Procesamiento visual:** Canvas 2D local con transformación de vista separada de la exportación (el zoom no degrada ni corre coordenadas).
-* **OCR sin nube:** `tesseract.js` con el paquete de idioma `@tesseract.js-data/spa` incluido dentro del instalador — cero llamadas a APIs externas.
-* **Persistencia local:** proyectos en `.stk`, historial de trabajos en `IndexedDB` del propio equipo y estado de recuperación guardado en disco ante cierres.
-* **Cero telemetría:** ninguna imagen, captura ni PDF sale de tu PC.
+- **Motor de escritorio:** Electron + menú nativo + `electron-updater` apuntando directo a GitHub Releases (`latest.yml` + `blockmap` para actualizaciones diferenciales).
+- **Procesamiento visual:** Canvas 2D local con transformación de vista separada de la exportación (el zoom no degrada ni corre coordenadas).
+- **OCR sin nube:** `tesseract.js` con el paquete de idioma `@tesseract.js-data/spa` incluido dentro del instalador — cero llamadas a APIs externas.
+- **Persistencia local:** proyectos en `.stk`, historial de trabajos en `IndexedDB` del propio equipo y estado de recuperación guardado en disco ante cierres.
+- **Cero telemetría:** ninguna imagen, captura ni PDF sale de tu PC.
 
 </details>
 
@@ -181,19 +177,19 @@ Vos decidís con casillas cuáles dejar tapados y cuáles desmarcar antes de apl
 <summary><b>❓ Preguntas frecuentes</b></summary>
 <br>
 
-* **¿Necesito internet para usar Stickerador?**
+- **¿Necesito internet para usar Stickerador?**
   No. Todo el editor, el OCR, las plantillas y los proyectos corren 100% sin conexión. Solo usa internet si tocás **Buscar actualizaciones** o cambiás de versión en **Opciones → Versiones**.
 
-* **¿Por qué Windows muestra *"Windows protegió su PC"* al instalar?**
+- **¿Por qué Windows muestra *"Windows protegió su PC"* al instalar?**
   Porque el instalador no tiene un certificado pago de firma de código de Microsoft. Es habitual en proyectos independientes publicados en GitHub.
 
-* **¿Por qué el instalador pesa ~136 MB?**
+- **¿Por qué el instalador pesa ~136 MB?**
   Porque empaqueta el entorno de escritorio (Electron) junto con el motor OCR y el diccionario en español para que funcione offline apenas lo instalás, sin bajar componentes extra.
 
-* **¿Cuál es la diferencia entre guardar `.stk` y exportar PNG/JPG?**
+- **¿Cuál es la diferencia entre guardar `.stk` y exportar PNG/JPG?**
   El **`.stk`** es tu archivo de trabajo (conserva la imagen original y todas las capas para seguir editando). **PNG/JPG** aplana todo con los tapados aplicados: ese es el archivo seguro para enviar.
 
-* **¿Puedo volver a una versión vieja si algo cambia?**
+- **¿Puedo volver a una versión vieja si algo cambia?**
   Sí. En **Opciones → Versiones** ves la lista de releases publicados desde `v1.3.14` con la instalada marcada.
 
 </details>
